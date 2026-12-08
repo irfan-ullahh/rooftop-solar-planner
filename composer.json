@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "irfan-ullahh/rooftop-solar-planner",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Elite Vision — a satellite rooftop solar and microgrid planner powered by Laravel, PostGIS and Supabase.",
+    "keywords": ["laravel", "supabase", "postgis", "solar", "leaflet", "alpinejs", "realtime"],
     "license": "MIT",
     "require": {
         "php": "^8.3",
@@ -48,6 +48,12 @@
         "test": [
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test"
+        ],
+        "lint": [
+            "@php vendor/bin/pint --test"
+        ],
+        "format": [
+            "@php vendor/bin/pint"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",

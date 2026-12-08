@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest a capability, integration or UX improvement.
+title: "[feat]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user or engineering problem should this solve?
+      placeholder: Installers need to compare two roof layouts before quoting.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behaviour, data model or UI you have in mind.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Satellite canvas
+        - Engineering model
+        - PostGIS / API
+        - Realtime co-design
+        - PDF / Storage
+        - Edge Function
+        - Authentication
+        - Documentation / tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches or tools you have evaluated.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Sketches, links, Supabase primitives that would be involved, or references.

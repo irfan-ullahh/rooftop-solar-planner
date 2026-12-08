@@ -1,0 +1,66 @@
+name: Bug report
+description: Something is broken in the planner, API or Supabase integration.
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please remove API keys, database passwords and tokens
+        from screenshots and logs before submitting.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and the expected behaviour.
+      placeholder: The nearby microgrid returns no neighbours even though seeded roofs exist.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Draw a roof near University Town
+        2. Open the Grid tab
+        3. Toggle the 500 m layer
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Satellite canvas
+        - Engineering model
+        - PostGIS / API
+        - Realtime co-design
+        - PDF / Storage
+        - Edge Function
+        - Authentication
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser, PHP, Node and whether the Edge Function is deployed.
+      placeholder: Windows 11 · Chrome 131 · PHP 8.3.30 · Node 24 · Edge Function deployed
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Browser console, Laravel log or a screenshot. Redact secrets.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues for duplicates.
+          required: true
+        - label: I removed secrets and personal data from this report.
+          required: true
