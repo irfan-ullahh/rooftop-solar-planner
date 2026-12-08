@@ -64,8 +64,11 @@ SolarVision is a full-bleed satellite roof planner for Pakistan's 60 Rs/kWh tari
 Deploy:
 
 ```bash
-supabase functions deploy solar-audit --no-verify-jwt
+supabase link --project-ref YOUR_PROJECT_REF
+supabase functions deploy solar-audit
 ```
+
+`supabase/config.toml` already marks `solar-audit` as public (`verify_jwt = false`), so no extra flags are needed.
 
 ### 6. Postgres schema, RLS & seed data
 
