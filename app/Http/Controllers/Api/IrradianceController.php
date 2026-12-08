@@ -48,10 +48,10 @@ class IrradianceController extends Controller
                 ->acceptJson()
                 ->get('https://power.larc.nasa.gov/api/temporal/climatology/point', [
                     'parameters' => 'ALLSKY_SFC_SW_DWN',
-                    'community'  => 'RE',
-                    'longitude'  => $lng,
-                    'latitude'   => $lat,
-                    'format'     => 'JSON',
+                    'community' => 'RE',
+                    'longitude' => $lng,
+                    'latitude' => $lat,
+                    'format' => 'JSON',
                 ]);
 
             if (! $response->successful()) {
@@ -78,18 +78,18 @@ class IrradianceController extends Controller
                     : $annual;
 
                 $monthly[] = [
-                    'label'  => $m['label'],
-                    'full'   => $m['full'],
+                    'label' => $m['label'],
+                    'full' => $m['full'],
                     'weight' => $val,
                 ];
             }
 
             $payload = [
-                'source'     => 'NASA POWER',
-                'lat'        => $lat,
-                'lng'        => $lng,
+                'source' => 'NASA POWER',
+                'lat' => $lat,
+                'lng' => $lng,
                 'annual_ghi' => $annual,
-                'monthly'    => $monthly,
+                'monthly' => $monthly,
             ];
 
             Cache::put($cacheKey, $payload, now()->addDays(30));

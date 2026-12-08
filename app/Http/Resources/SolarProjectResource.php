@@ -2,10 +2,11 @@
 
 namespace App\Http\Resources;
 
+use App\Models\SolarProject;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-/** @mixin \App\Models\SolarProject */
+/** @mixin SolarProject */
 class SolarProjectResource extends JsonResource
 {
     /**

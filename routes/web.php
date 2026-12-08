@@ -1,7 +1,7 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('solar/index');
@@ -18,6 +18,6 @@ Route::post('/proposal/print', function (Request $request) {
     return view('solar.proposal', [
         'survey' => $data,
         'generatedAt' => now()->format('d M Y, h:i A'),
-        'referenceNo' => 'SV-' . now()->format('Ymd') . '-' . strtoupper(substr(md5(json_encode($data['roof_polygon'])), 0, 5)),
+        'referenceNo' => 'SV-'.now()->format('Ymd').'-'.strtoupper(substr(md5(json_encode($data['roof_polygon'])), 0, 5)),
     ]);
 })->name('proposal.print');

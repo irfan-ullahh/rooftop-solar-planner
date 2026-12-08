@@ -19,9 +19,9 @@ class SupabaseAuthController extends Controller
 
         return response()->json([
             'user' => $user ? [
-                'id'     => $user->id,
-                'name'   => $user->name,
-                'email'  => $user->email,
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
                 'avatar' => session('auth_avatar'),
             ] : null,
         ]);
@@ -43,7 +43,7 @@ class SupabaseAuthController extends Controller
         $response = Http::withHeaders([
             'apikey' => $supabaseKey,
         ])->withToken($validated['access_token'])
-          ->get("{$supabaseUrl}/auth/v1/user");
+            ->get("{$supabaseUrl}/auth/v1/user");
 
         if (! $response->successful()) {
             return response()->json(['message' => 'Invalid or expired Supabase session.'], 401);
@@ -63,7 +63,7 @@ class SupabaseAuthController extends Controller
         $user = User::updateOrCreate(
             ['email' => $email],
             [
-                'name'     => $name,
+                'name' => $name,
                 'password' => Hash::make(Str::random(40)),
             ]
         );
@@ -74,9 +74,9 @@ class SupabaseAuthController extends Controller
 
         return response()->json([
             'user' => [
-                'id'     => $user->id,
-                'name'   => $user->name,
-                'email'  => $user->email,
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
                 'avatar' => $avatar,
             ],
         ]);
