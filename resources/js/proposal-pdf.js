@@ -13,8 +13,9 @@ const loadJsPdf = async () => {
 };
 
 const INK = [9, 9, 11];
-const EMERALD = [16, 185, 129];
-const CYAN = [14, 165, 233];
+const PRIMARY = [26, 70, 123];
+const PRIMARY_TINT = [106, 166, 224];
+const SECONDARY = [209, 52, 62];
 const SAND = [202, 138, 4];
 const MUTED = [113, 113, 122];
 const LINE = [228, 228, 231];
@@ -41,7 +42,7 @@ function sectionTitle(doc, y, label) {
     doc.setFontSize(9);
     doc.setTextColor(...INK);
     doc.text(label.toUpperCase(), 16, y);
-    doc.setDrawColor(...EMERALD);
+    doc.setDrawColor(...PRIMARY);
     doc.setLineWidth(0.6);
     doc.line(16, y + 1.6, 34, y + 1.6);
 
@@ -79,7 +80,7 @@ function drawMonthlyChart(doc, bars, x, y, width, height) {
         const barHeight = Math.max(2, pct * height);
         const bx = x + index * (barWidth + gap);
         const by = y + height - barHeight;
-        doc.setFillColor(...(index === 4 || index === 5 ? EMERALD : CYAN));
+        doc.setFillColor(...(index === 4 || index === 5 ? PRIMARY : SECONDARY));
         doc.roundedRect(bx, by, barWidth, barHeight, 0.8, 0.8, 'F');
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(5.6);
@@ -108,8 +109,8 @@ function drawRoofPlan(doc, payload, x, y, size) {
         y + size - pad - (Number(point.lat) - minLat) * scale,
     ];
 
-    doc.setDrawColor(...CYAN);
-    doc.setFillColor(239, 248, 255);
+    doc.setDrawColor(...PRIMARY);
+    doc.setFillColor(239, 246, 253);
     doc.setLineWidth(0.7);
     const outline = vertices.map(project);
     outline.forEach(([px, py], index) => {
@@ -121,7 +122,7 @@ function drawRoofPlan(doc, payload, x, y, size) {
     panels.forEach((panel) => {
         if (!Array.isArray(panel) || panel.length < 3) return;
         const quad = panel.map(project);
-        doc.setDrawColor(...CYAN);
+        doc.setDrawColor(...PRIMARY);
         doc.setLineWidth(0.12);
         for (let i = 0; i < quad.length; i++) {
             const [px, py] = quad[i];
@@ -155,7 +156,7 @@ export async function buildProposalPdf(payload = {}) {
     // Header band.
     doc.setFillColor(...INK);
     doc.rect(0, 0, 210, 30, 'F');
-    doc.setFillColor(...EMERALD);
+    doc.setFillColor(...SECONDARY);
     doc.rect(0, 28, 210, 2, 'F');
 
     doc.setTextColor(244, 244, 245);
@@ -166,7 +167,7 @@ export async function buildProposalPdf(payload = {}) {
     doc.setFontSize(8.5);
     doc.setTextColor(161, 161, 170);
     doc.text('ENGINEERING PROPOSAL • PESHAWAR URBAN HUB', 16, 19.5);
-    doc.setTextColor(52, 211, 153);
+    doc.setTextColor(106, 166, 224);
     doc.text('PostGIS + Realtime + Edge Functions', 16, 24.5);
 
     doc.setTextColor(244, 244, 245);
@@ -193,8 +194,8 @@ export async function buildProposalPdf(payload = {}) {
     let y = 54;
     const cardW = 42.5;
     drawCard(doc, 16, y, cardW, 17, 'System Capacity', `${num(payload.system_kw, 1)} kWp`, SAND);
-    drawCard(doc, 62, y, cardW, 17, 'Monthly Yield', `${Math.round(Number(payload.monthly_kwh) || 0).toLocaleString('en-IN')} kWh`, CYAN);
-    drawCard(doc, 108, y, cardW, 17, 'Monthly Savings', money(payload.monthly_savings_pkr), EMERALD);
+    drawCard(doc, 62, y, cardW, 17, 'Monthly Yield', `${Math.round(Number(payload.monthly_kwh) || 0).toLocaleString('en-IN')} kWh`, PRIMARY);
+    drawCard(doc, 108, y, cardW, 17, 'Monthly Savings', money(payload.monthly_savings_pkr), PRIMARY);
     drawCard(doc, 154, y, cardW, 17, 'Payback', `${num(payload.payback_years, 1)} yrs`, INK);
 
     // Roof plan + engineering table.
@@ -203,7 +204,7 @@ export async function buildProposalPdf(payload = {}) {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
     doc.text('ROOF PLAN', 16, y);
-    doc.setDrawColor(...EMERALD);
+    doc.setDrawColor(...PRIMARY);
     doc.line(16, y + 1.6, 30, y + 1.6);
     drawRoofPlan(doc, payload, 16, y + 5, 62);
 
@@ -236,7 +237,7 @@ export async function buildProposalPdf(payload = {}) {
     doc.setFontSize(9);
     doc.setTextColor(...INK);
     doc.text('MONTHLY GENERATION PROFILE', 16, y);
-    doc.setDrawColor(...EMERALD);
+    doc.setDrawColor(...PRIMARY);
     doc.line(16, y + 1.6, 48, y + 1.6);
     drawMonthlyChart(doc, payload.monthly_bars || [], 16, y + 5, 178, 26);
 
@@ -246,7 +247,7 @@ export async function buildProposalPdf(payload = {}) {
     doc.setFontSize(9);
     doc.setTextColor(...INK);
     doc.text('FINANCIAL SUMMARY', 16, y);
-    doc.setDrawColor(...EMERALD);
+    doc.setDrawColor(...PRIMARY);
     doc.line(16, y + 1.6, 40, y + 1.6);
     y += 7;
 
@@ -266,7 +267,7 @@ export async function buildProposalPdf(payload = {}) {
     doc.setFontSize(8.4);
     doc.setTextColor(...INK);
     doc.text('500 m NEIGHBOURHOOD', 132, 205);
-    doc.setDrawColor(...EMERALD);
+    doc.setDrawColor(...PRIMARY);
     doc.line(132, 206.6, 155, 206.6);
 
     if (neighbors.length === 0) {
@@ -281,7 +282,7 @@ export async function buildProposalPdf(payload = {}) {
             doc.setFontSize(7.4);
             doc.setTextColor(...INK);
             doc.text(String(neighbor.building_name || 'Roof').slice(0, 28), 132, rowY);
-            doc.setTextColor(...EMERALD);
+            doc.setTextColor(...PRIMARY);
             doc.text(`${num(neighbor.system_kw, 1)} kWp`, 194, rowY, { align: 'right' });
         });
     }
@@ -289,16 +290,16 @@ export async function buildProposalPdf(payload = {}) {
     // AI audit block.
     const audit = payload.ai_audit_summary || {};
     const auditY = 252;
-    doc.setFillColor(236, 253, 245);
-    doc.setDrawColor(167, 243, 208);
+    doc.setFillColor(239, 246, 253);
+    doc.setDrawColor(191, 219, 254);
     doc.roundedRect(16, auditY - 6, 178, 24, 2, 2, 'FD');
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.4);
-    doc.setTextColor(5, 150, 105);
+    doc.setTextColor(26, 70, 123);
     doc.text(`${String(audit.status || 'AI Structural & Yield Audit Approved').toUpperCase()}`, 20, auditY);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.4);
-    doc.setTextColor(6, 95, 70);
+    doc.setTextColor(30, 64, 110);
     doc.text(String(audit.optimal_tilt || '18° South-Southwest • Peshawar latitude 34.01°N').slice(0, 118), 20, auditY + 4.6);
     doc.text(String(audit.net_metering || '3-Phase PESCO Net Metering eligible').slice(0, 118), 20, auditY + 9.2);
     doc.text(String(audit.structural_note || 'Verified slab load with 1.1 m wind-uplift clearance.').slice(0, 118), 20, auditY + 13.8);

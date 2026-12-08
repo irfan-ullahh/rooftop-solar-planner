@@ -157,7 +157,7 @@ export function registerSolarVision(Alpine) {
                 const minLng = bounds.getWest() - padLng;
                 const maxLng = bounds.getEast() + padLng;
 
-                const accent = getThemeHex('--accent', '#38bdf8');
+                const accent = getThemeHex('--accent-text', '#6aa6e0');
                 const shadowOffset = Math.max(1, Math.round((this._tiltAngle / 40) * 3.5));
 
                 for (let i = 0; i < this._panels.length; i++) {
@@ -196,19 +196,19 @@ export function registerSolarVision(Alpine) {
                     ctx.closePath();
 
                     if (isDisabled) {
-                        ctx.fillStyle = isHovered ? 'rgba(239, 68, 68, 0.25)' : 'rgba(148, 163, 184, 0.14)';
+                        ctx.fillStyle = isHovered ? 'rgba(209, 52, 62, 0.28)' : 'rgba(148, 163, 184, 0.14)';
                         ctx.fill();
-                        ctx.strokeStyle = isHovered ? 'rgba(239, 68, 68, 0.7)' : 'rgba(148, 163, 184, 0.35)';
+                        ctx.strokeStyle = isHovered ? 'rgba(240, 106, 114, 0.75)' : 'rgba(148, 163, 184, 0.35)';
                         ctx.lineWidth = 0.8;
                         ctx.stroke();
                         continue;
                     }
 
-                    ctx.fillStyle = isHovered ? 'rgba(14, 116, 144, 0.94)' : 'rgba(10, 32, 66, 0.9)';
+                    ctx.fillStyle = isHovered ? 'rgba(26, 70, 123, 0.94)' : 'rgba(16, 42, 74, 0.9)';
                     ctx.fill();
 
                     if (zoom >= 19) {
-                        ctx.strokeStyle = 'rgba(56, 189, 248, 0.24)';
+                        ctx.strokeStyle = 'rgba(106, 166, 224, 0.26)';
                         ctx.lineWidth = 0.6;
                         ctx.beginPath();
                         ctx.moveTo((pts[0].x + pts[1].x) * 0.5, (pts[0].y + pts[1].y) * 0.5);
@@ -1473,7 +1473,7 @@ export function registerSolarVision(Alpine) {
                 if (pts.length === 0) return;
 
                 const isObstacle = this.activeTool === 'erase';
-                const color = isObstacle ? getThemeHex('--error', '#ef4444') : getThemeHex('--accent', '#38bdf8');
+                const color = isObstacle ? getThemeHex('--error', '#ef4444') : getThemeHex('--accent-text', '#6aa6e0');
                 const preview = this.hoverLatLng ? [...pts, this.hoverLatLng] : pts;
 
                 if (preview.length >= 3) {
@@ -1500,7 +1500,7 @@ export function registerSolarVision(Alpine) {
                         radius: isFirst ? 6 : 4,
                         color: '#ffffff',
                         weight: 2,
-                        fillColor: isFirst ? getThemeHex('--success', '#10b981') : color,
+                        fillColor: isFirst ? getThemeHex('--success', '#6aa6e0') : color,
                         fillOpacity: 1,
                         interactive: false
                     }).addTo(draftLayerGroup);
@@ -1523,7 +1523,7 @@ export function registerSolarVision(Alpine) {
 
                 if (!this.hasRoof) return;
 
-                const accent = getThemeHex('--accent', '#38bdf8');
+                const accent = getThemeHex('--accent-text', '#6aa6e0');
                 const errorColor = getThemeHex('--error', '#ef4444');
 
                 roofPolygonLayer = L.polygon(this.roofVertices, {
@@ -1649,7 +1649,7 @@ export function registerSolarVision(Alpine) {
                     return;
                 }
 
-                const accent = getThemeHex('--accent', '#38bdf8');
+                const accent = getThemeHex('--accent-text', '#6aa6e0');
 
                 pts.forEach((p) => {
                     L.circleMarker(p, {
@@ -1795,16 +1795,16 @@ export function registerSolarVision(Alpine) {
 
                 const anchor = this.activeAnchorCoords;
                 const radiusM = Number(this.nearbyRadiusMeters) || 500;
-                const successColor = getThemeHex('--success', '#10b981');
-                const accentColor = getThemeHex('--accent', '#38bdf8');
+                const neighborColor = getThemeHex('--cyan', '#f06a72');
+                const accentColor = getThemeHex('--accent-text', '#6aa6e0');
 
                 L.circle([anchor.lat, anchor.lng], {
                     radius: radiusM,
-                    color: successColor,
+                    color: neighborColor,
                     weight: 1.2,
                     opacity: 0.45,
                     dashArray: '6, 6',
-                    fillColor: successColor,
+                    fillColor: neighborColor,
                     fillOpacity: 0.03,
                     interactive: false
                 }).addTo(nearbyLayerGroup);
@@ -1816,7 +1816,7 @@ export function registerSolarVision(Alpine) {
                             [neighbor.lat, neighbor.lng]
                         ],
                         {
-                            color: successColor,
+                            color: neighborColor,
                             weight: 1.2,
                             opacity: 0.4,
                             dashArray: '3, 5',
@@ -1833,9 +1833,9 @@ export function registerSolarVision(Alpine) {
 
                     if (polyLatLngs.length >= 3) {
                         L.polygon(polyLatLngs, {
-                            color: successColor,
+                            color: neighborColor,
                             weight: 1.5,
-                            fillColor: successColor,
+                            fillColor: neighborColor,
                             fillOpacity: 0.22
                         })
                             .addTo(nearbyLayerGroup)
@@ -1854,7 +1854,7 @@ export function registerSolarVision(Alpine) {
                         className: '',
                         iconSize: [14, 14],
                         iconAnchor: [7, 7],
-                        html: `<div class="w-3.5 h-3.5 rounded-full bg-(--success) ring-2 ring-(--surface-canvas) shadow cursor-pointer hover:scale-125 transition-transform"></div>`
+                        html: `<div class="w-3.5 h-3.5 rounded-full bg-(--cyan) ring-2 ring-(--surface-canvas) shadow cursor-pointer hover:scale-125 transition-transform"></div>`
                     });
 
                     L.marker([neighbor.lat, neighbor.lng], { icon: nodeIcon })

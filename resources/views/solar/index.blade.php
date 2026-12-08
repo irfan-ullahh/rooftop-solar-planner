@@ -11,7 +11,7 @@
 </head>
 
 <body
-    class="bg-(--surface-canvas) text-(--text-primary) antialiased selection:bg-(--accent-bg) selection:text-(--accent)"
+    class="bg-(--surface-canvas) text-(--text-primary) antialiased selection:bg-(--accent-bg) selection:text-(--accent-text)"
     x-data="solarVisionApp" @keydown.escape.window="handleEscapeKey()" @keydown.enter.window="handleEnterKey($event)"
     @keydown.ctrl.z.window.prevent="undoLastAction()" @keydown.meta.z.window.prevent="undoLastAction()"
     @keydown.ctrl.k.window.prevent="focusSearch()" @keydown.meta.k.window.prevent="focusSearch()"
@@ -65,7 +65,7 @@
                                 </g>
                             </svg>
                             <svg x-show="searchLoading" style="display: none;"
-                                class="animate-spin absolute left-2 top-1/2 -translate-y-1/2 text-(--accent)"
+                                class="animate-spin absolute left-2 top-1/2 -translate-y-1/2 text-(--accent-text)"
                                 aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
                                     stroke-width="3"></circle>
@@ -79,7 +79,7 @@
                                 @keydown.arrow-down.prevent="moveHighlight(1)"
                                 @keydown.arrow-up.prevent="moveHighlight(-1)"
                                 @keydown.escape.stop="searchOpen = false; $el.blur()"
-                                class="text-[13px] text-(--text-primary) placeholder:text-xs placeholder:text-(--text-secondary) px-2 py-1.5 w-full ps-7 sm:pe-12 pe-7 outline-none rounded-lg bg-(--surface-secondary) border border-(--border-subtle) transition-colors duration-200 focus:border-(--accent) focus:bg-(--accent-bg)"
+                                class="text-[13px] text-(--text-primary) placeholder:text-xs placeholder:text-(--text-secondary) px-2 py-1.5 w-full ps-7 sm:pe-12 pe-7 outline-none rounded-lg bg-(--surface-secondary) border border-(--border-subtle) transition-colors duration-200 focus:border-(--accent-border) focus:bg-(--accent-bg)"
                                 type="text" autocomplete="off" role="combobox" aria-autocomplete="list"
                                 aria-label="Search any place, business, address, coordinates or Google Maps link"
                                 :aria-expanded="searchOpen" aria-controls="search-suggestions"
@@ -114,8 +114,8 @@
                                 500 m</span>
                             <button type="button" x-show="liveRoomCode" style="display: none;" @click="shareOpen = true"
                                 :aria-label="`Open live co-design room with ${peersCount} peers`"
-                                class="px-2 py-1 rounded-md border border-(--success)/50 bg-(--success)/10 text-[10px] font-medium text-(--success) flex items-center gap-1.5 cursor-pointer hover:border-(--success) transition-colors">
-                                <span class="h-1.5 w-1.5 rounded-full bg-(--success) animate-pulse"
+                                class="px-2 py-1 rounded-md border border-(--cyan)/50 bg-(--cyan-bg) text-[10px] font-medium text-(--cyan) flex items-center gap-1.5 cursor-pointer hover:border-(--cyan) transition-colors">
+                                <span class="h-1.5 w-1.5 rounded-full bg-(--cyan) animate-pulse"
                                     aria-hidden="true"></span>
                                 Live <span x-text="peersCount"></span>
                             </button>
@@ -123,7 +123,7 @@
 
                         <button type="button" @click="runAiAudit()"
                             :disabled="aiAuditLoading || !hasRoof || activePanelCount === 0"
-                            class="hidden md:inline-flex items-center gap-1.5 shrink-0 px-2.5 py-1.5 rounded-lg border border-(--accent) bg-(--accent-bg) text-(--accent) hover:bg-(--accent) hover:text-(--surface-primary) disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-semibold transition-colors cursor-pointer">
+                            class="hidden md:inline-flex items-center gap-1.5 shrink-0 px-2.5 py-1.5 rounded-lg border border-(--accent-border) bg-(--accent-bg) text-(--accent-text) hover:bg-(--accent) hover:text-(--text-primary) disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-semibold transition-colors cursor-pointer">
                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round">
@@ -227,7 +227,7 @@
                                                 x-text="site.subtitle"></span>
                                         </div>
                                         <span
-                                            class="shrink-0 border border-(--accent) bg-(--accent-bg) text-[9px] font-medium text-(--accent) py-0.5 px-1.5 rounded-md"
+                                            class="shrink-0 border border-(--accent-border) bg-(--accent-bg) text-[9px] font-medium text-(--accent-text) py-0.5 px-1.5 rounded-md"
                                             x-text="site.tag"></span>
                                     </div>
                                 </template>
@@ -259,7 +259,7 @@
                                         </div>
                                         <div class="flex flex-col items-end gap-0.5 shrink-0">
                                             <span
-                                                class="border border-(--accent) bg-(--accent-bg) text-[9px] font-medium text-(--accent) py-0.5 px-1.5 rounded-md"
+                                                class="border border-(--accent-border) bg-(--accent-bg) text-[9px] font-medium text-(--accent-text) py-0.5 px-1.5 rounded-md"
                                                 x-text="site.tag"></span>
                                             <span x-show="site.distanceLabel" class="text-[9px] text-(--text-muted)"
                                                 x-text="site.distanceLabel"></span>
@@ -302,7 +302,7 @@
                                 <div
                                     class="w-9 h-9 rounded-lg ms-0.5 bg-(--surface-secondary) border border-(--border-subtle) flex items-center justify-center">
                                     <span
-                                        class="w-4 h-4 rounded-full border-2 border-(--border-subtle) border-t-(--accent) animate-spin"></span>
+                                        class="w-4 h-4 rounded-full border-2 border-(--border-subtle) border-t-(--accent-text) animate-spin"></span>
                                 </div>
                             </template>
 
@@ -316,7 +316,7 @@
 
                             <!-- Authenticated Initials Fallback -->
                             <template x-if="authReady && isAuthenticated && !currentUser?.avatar">
-                                <div class="w-9 h-9 rounded-lg ms-0.5 bg-(--accent-bg) border border-(--accent) text-(--accent) flex items-center justify-center text-xs font-bold transition-transform duration-200 group-hover:scale-105"
+                                <div class="w-9 h-9 rounded-lg ms-0.5 bg-(--accent-bg) border border-(--accent-border) text-(--accent-text) flex items-center justify-center text-xs font-bold transition-transform duration-200 group-hover:scale-105"
                                     x-text="(currentUser?.name || 'U').slice(0, 2).toUpperCase()">
                                 </div>
                             </template>
@@ -324,7 +324,7 @@
                             <!-- Guest Sign-In Avatar Trigger -->
                             <template x-if="authReady && !isAuthenticated">
                                 <div
-                                    class="w-9 h-9 rounded-lg ms-0.5 bg-(--surface-secondary) border border-(--border-subtle) text-(--text-secondary) group-hover:text-(--text-primary) group-hover:border-(--accent) group-hover:bg-(--accent-bg) flex items-center justify-center transition-all duration-200">
+                                    class="w-9 h-9 rounded-lg ms-0.5 bg-(--surface-secondary) border border-(--border-subtle) text-(--text-secondary) group-hover:text-(--text-primary) group-hover:border-(--accent-border) group-hover:bg-(--accent-bg) flex items-center justify-center transition-all duration-200">
                                     <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                                         stroke-linejoin="round">
@@ -443,7 +443,7 @@
                         <!-- Undo -->
                         <button type="button" @click="undoLastAction()" :disabled="!canUndo"
                             :class="canUndo ?
-                                'text-(--text-secondary) hover:bg-(--accent-bg) hover:border-(--accent) hover:text-(--text-primary) cursor-pointer' :
+                                'text-(--text-secondary) hover:bg-(--accent-bg) hover:border-(--accent-border) hover:text-(--text-primary) cursor-pointer' :
                                 'text-(--text-muted) opacity-45 cursor-not-allowed'"
                             title="Undo Last Action (Ctrl+Z)" aria-label="Undo last action"
                             class="p-2 rounded-lg border border-transparent transition-colors duration-200">
@@ -495,11 +495,11 @@
                     <div x-show="toolBanner" x-transition.opacity.duration.150ms style="display: none;"
                         class="flex items-center justify-between gap-2.5 px-3 py-1.5 rounded-xl border border-(--border-subtle) bg-(--surface-glass) backdrop-blur-lg text-[11px] sm:w-fit w-full">
                         <div class="flex items-center gap-2 min-w-0">
-                            <span class="h-1.5 w-1.5 rounded-full bg-(--accent) shrink-0 animate-pulse"></span>
+                            <span class="h-1.5 w-1.5 rounded-full bg-(--accent-text) shrink-0 animate-pulse"></span>
                             <span class="text-(--text-primary) font-medium truncate"
                                 x-text="toolBanner?.label"></span>
                             <span x-show="toolBanner?.metric"
-                                class="px-1.5 py-0.5 rounded bg-(--accent-bg) border border-(--accent) text-(--accent) font-semibold shrink-0"
+                                class="px-1.5 py-0.5 rounded bg-(--accent-bg) border border-(--accent-border) text-(--accent-text) font-semibold shrink-0"
                                 x-text="toolBanner?.metric"></span>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -527,7 +527,7 @@
                                     x-on:error="if (currentUser) currentUser.avatar = null">
                             </template>
                             <template x-if="!currentUser?.avatar">
-                                <div class="w-10 h-10 rounded-lg ms-1 bg-(--accent-bg) border border-(--accent) text-(--accent) flex items-center justify-center text-xs font-bold shrink-0"
+                                <div class="w-10 h-10 rounded-lg ms-1 bg-(--accent-bg) border border-(--accent-border) text-(--accent-text) flex items-center justify-center text-xs font-bold shrink-0"
                                     x-text="(currentUser?.name || 'U').slice(0, 2).toUpperCase()">
                                 </div>
                             </template>
@@ -537,7 +537,7 @@
                                     x-text="currentUser?.name || 'Surveyor'"></h2>
                                 <p class="text-[11px] text-(--text-secondary) truncate"
                                     x-text="currentUser?.email || ''"></p>
-                                <span class="text-(--accent) text-[10px]">Cloud Sync Active</span>
+                                <span class="text-(--accent-text) text-[10px]">Cloud Sync Active</span>
                             </div>
                         </div>
 
@@ -547,7 +547,7 @@
                             <button type="button" role="menuitem" @click="closeDropdown(); openProjectsModal()"
                                 class="w-full text-left cursor-pointer flex justify-between items-center p-2 rounded-lg transition-colors duration-200 hover:bg-(--accent-bg) hover:text-(--text-primary)">
                                 <span class="flex items-center gap-2">
-                                    <svg class="h-4 w-4 text-(--accent)" aria-hidden="true" viewBox="0 0 24 24"
+                                    <svg class="h-4 w-4 text-(--accent-text)" aria-hidden="true" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="1.8"
                                         stroke-linecap="round" stroke-linejoin="round">
                                         <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
@@ -557,7 +557,7 @@
                                     <span>My Roof Projects</span>
                                 </span>
                                 <span
-                                    class="rounded-md px-1.5 py-0.5 text-[10px] font-semibold bg-(--accent-bg) border border-(--accent) text-(--accent)"
+                                    class="rounded-md px-1.5 py-0.5 text-[10px] font-semibold bg-(--accent-bg) border border-(--accent-border) text-(--accent-text)"
                                     x-text="String(savedProjects.length).padStart(2, '0')"></span>
                             </button>
 
@@ -646,7 +646,7 @@
                         <button type="button" @click="activeLayer = layer.id"
                             :aria-pressed="activeLayer === layer.id"
                             :class="activeLayer === layer.id ?
-                                'text-(--text-primary) bg-(--accent-bg) border-(--accent)' :
+                                'text-(--text-primary) bg-(--accent-bg) border-(--accent-border)' :
                                 'text-(--text-secondary) border-transparent hover:text-(--text-primary)'"
                             class="px-2.5 py-1 text-[11px] font-medium rounded-lg border cursor-pointer transition-colors duration-200"
                             x-text="layer.label">
@@ -700,7 +700,7 @@
                     <div class="flex items-center gap-1.5">
                         <button x-show="hasRoof" style="display: none;" type="button" :disabled="savingProject"
                             @click="saveCurrentProject()"
-                            class="border border-(--border-subtle) bg-(--surface-secondary) hover:border-(--accent) hover:text-(--accent) disabled:opacity-50 disabled:cursor-wait text-[10px] text-(--text-primary) font-medium py-0.5 px-2 rounded-md cursor-pointer transition-colors"
+                            class="border border-(--border-subtle) bg-(--surface-secondary) hover:border-(--accent-border) hover:text-(--accent-text) disabled:opacity-50 disabled:cursor-wait text-[10px] text-(--text-primary) font-medium py-0.5 px-2 rounded-md cursor-pointer transition-colors"
                             x-text="savingProject ? 'Saving...' : (activeProjectId ? 'Update' : 'Save')">
                         </button>
 
@@ -708,7 +708,7 @@
                             :class="activeProjectId
                                 ?
                                 'border-(--success)/50 bg-(--success)/10 text-(--success)' :
-                                'border-(--accent) bg-(--accent-bg) text-(--accent)'"
+                                'border-(--accent-border) bg-(--accent-bg) text-(--accent-text)'"
                             class="border text-[10px] font-medium py-0.5 px-2 rounded-md"
                             x-text="activeProjectId ? 'Cloud Synced' : (hasRoof ? 'Unsaved Draft' : 'Draw Roof')">
                         </span>
@@ -734,7 +734,7 @@
                         <button type="button" @click="drawerTab = tab.id" :aria-pressed="drawerTab === tab.id"
                             :class="drawerTab === tab.id
                                 ?
-                                'border-(--accent) bg-(--accent-bg) text-(--accent)' :
+                                'border-(--accent-border) bg-(--accent-bg) text-(--accent-text)' :
                                 'border-transparent text-(--text-secondary) hover:text-(--text-primary)'"
                             class="py-1.5 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer"
                             x-text="tab.label"></button>
@@ -748,7 +748,7 @@
                     class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) flex items-center justify-between gap-3">
                     <div class="min-w-0 flex-1">
                         <input type="text" x-model="roofName" aria-label="Building or roof name"
-                            class="w-full bg-transparent text-xs font-semibold text-(--text-primary) truncate outline-none border-b border-transparent focus:border-(--accent) transition-colors" />
+                            class="w-full bg-transparent text-xs font-semibold text-(--text-primary) truncate outline-none border-b border-transparent focus:border-(--accent-border) transition-colors" />
                         <p class="text-[11px] text-(--text-secondary) mt-0.5"
                             x-text="hasRoof
                                 ? `Azimuth ${roofAzimuth}° ${roofCardinal} • ${obstacles.length} Obstacle${obstacles.length === 1 ? '' : 's'}`
@@ -777,7 +777,7 @@
                             <span x-text="activePanelCount"></span>
                             <span class="text-xs font-normal text-(--text-secondary)">units</span>
                         </p>
-                        <span class="block text-[10px] text-(--accent) mt-1.5"
+                        <span class="block text-[10px] text-(--accent-text) mt-1.5"
                             x-text="disabledPanels.length > 0
                                 ? `${selectedWattage}W (${disabledPanels.length} muted)`
                                 : `${selectedWattage}W Mono N-Type`"></span>
@@ -785,7 +785,7 @@
 
                     <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary)">
                         <span class="text-[11px] text-(--text-secondary)">System Capacity</span>
-                        <p class="text-lg font-bold text-(--accent) mt-1 leading-none">
+                        <p class="text-lg font-bold text-(--accent-text) mt-1 leading-none">
                             <span x-text="systemKw.toFixed(1)"></span>
                             <span class="text-xs font-normal text-(--text-secondary)">kWp</span>
                         </p>
@@ -826,7 +826,7 @@
                             <span>Tariff:</span>
                             <input type="number" min="15" max="150" step="1"
                                 x-model.number="tariffPkrPerKwh" aria-label="Electricity tariff in PKR per kWh"
-                                class="w-11 px-1 py-0.5 rounded bg-(--surface-glass) border border-(--border-subtle) text-(--text-primary) text-right font-medium outline-none focus:border-(--accent)" />
+                                class="w-11 px-1 py-0.5 rounded bg-(--surface-glass) border border-(--border-subtle) text-(--text-primary) text-right font-medium outline-none focus:border-(--accent-border)" />
                             <span>Rs/kWh</span>
                         </label>
                     </div>
@@ -837,21 +837,21 @@
         <label for="self-consumption-slider" class="font-medium text-(--text-secondary)">
             Daytime Self-Consumption
         </label>
-        <span class="font-bold text-(--accent)" x-text="`${selfConsumptionPct}%`"></span>
+        <span class="font-bold text-(--accent-text)" x-text="`${selfConsumptionPct}%`"></span>
     </div>
 
     <input id="self-consumption-slider" type="range" min="20" max="100" step="5"
         x-model.number="selfConsumptionPct"
-        class="w-full h-1.5 rounded-full bg-(--surface-hover) accent-(--accent) cursor-pointer">
+        class="w-full h-1.5 rounded-full bg-(--surface-hover) accent-(--accent-text) cursor-pointer">
 
     <div class="flex items-center justify-between gap-2 text-[10px] text-(--text-secondary)">
         <div class="flex items-center gap-1">
             <button type="button" @click="selfConsumptionPct = 55; exportTariffPkrPerKwh = 11"
-                class="px-1.5 py-0.5 rounded border border-(--border-subtle) hover:border-(--accent) hover:text-(--text-primary) transition cursor-pointer">
+                class="px-1.5 py-0.5 rounded border border-(--border-subtle) hover:border-(--accent-border) hover:text-(--text-primary) transition cursor-pointer">
                 Home 55%
             </button>
             <button type="button" @click="selfConsumptionPct = 80; exportTariffPkrPerKwh = 11"
-                class="px-1.5 py-0.5 rounded border border-(--border-subtle) hover:border-(--accent) hover:text-(--text-primary) transition cursor-pointer">
+                class="px-1.5 py-0.5 rounded border border-(--border-subtle) hover:border-(--accent-border) hover:text-(--text-primary) transition cursor-pointer">
                 Commercial 80%
             </button>
         </div>
@@ -860,7 +860,7 @@
             <span>Export:</span>
             <input type="number" min="0" max="100" step="1" x-model.number="exportTariffPkrPerKwh"
                 aria-label="Export Buyback Tariff in PKR per kWh"
-                class="w-11 px-1.5 py-0.5 text-right font-semibold text-(--text-primary) bg-(--surface-glass) border border-(--border-subtle) rounded focus:outline-none focus:border-(--accent)">
+                class="w-11 px-1.5 py-0.5 text-right font-semibold text-(--text-primary) bg-(--surface-glass) border border-(--border-subtle) rounded focus:outline-none focus:border-(--accent-border)">
             <span>Rs</span>
         </label>
     </div>
@@ -885,13 +885,13 @@
                         <span class="text-xs font-semibold text-(--text-primary)">Array Parameters</span>
                         <div class="flex items-center gap-1 text-[10px]">
                             <button type="button" @click="orientation = 'portrait'"
-                                :class="orientation === 'portrait' ? 'text-(--accent) bg-(--accent-bg) border-(--accent)' :
+                                :class="orientation === 'portrait' ? 'text-(--accent-text) bg-(--accent-bg) border-(--accent-border)' :
                                     'text-(--text-secondary) border-transparent'"
                                 class="px-1.5 py-0.5 rounded border cursor-pointer transition-colors">
                                 Portrait
                             </button>
                             <button type="button" @click="orientation = 'landscape'"
-                                :class="orientation === 'landscape' ? 'text-(--accent) bg-(--accent-bg) border-(--accent)' :
+                                :class="orientation === 'landscape' ? 'text-(--accent-text) bg-(--accent-bg) border-(--accent-border)' :
                                     'text-(--text-secondary) border-transparent'"
                                 class="px-1.5 py-0.5 rounded border cursor-pointer transition-colors">
                                 Landscape
@@ -909,7 +909,7 @@
                                 <button type="button" @click="selectedWattage = watt"
                                     :aria-pressed="selectedWattage === watt"
                                     :class="selectedWattage === watt ?
-                                        'border-(--accent) bg-(--accent-bg) text-(--accent) font-medium' :
+                                        'border-(--accent-border) bg-(--accent-bg) text-(--accent-text) font-medium' :
                                         'border-(--border-subtle) bg-(--surface-glass) text-(--text-secondary) hover:text-(--text-primary)'"
                                     class="py-1 rounded-lg border transition-colors cursor-pointer"
                                     x-text="`${watt}W`">
@@ -925,7 +925,7 @@
                         </div>
                         <input id="tilt-slider" type="range" min="5" max="40"
                             x-model.number.debounce.60ms="tiltAngle"
-                            class="w-full h-1.5 rounded-full bg-(--surface-hover) accent-(--accent) cursor-pointer">
+                            class="w-full h-1.5 rounded-full bg-(--surface-hover) accent-(--accent-text) cursor-pointer">
                     </div>
 
                     <div class="space-y-1.5">
@@ -936,7 +936,7 @@
                         </div>
                         <input id="setback-slider" type="range" min="5" max="35"
                             x-model.number.debounce.80ms="setbackPct"
-                            class="w-full h-1.5 rounded-full bg-(--surface-hover) accent-(--accent) cursor-pointer">
+                            class="w-full h-1.5 rounded-full bg-(--surface-hover) accent-(--accent-text) cursor-pointer">
                     </div>
                 </div>
 
@@ -982,7 +982,7 @@
                         </div>
                         <div class="p-1.5 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
                             <span class="block text-[9px] text-(--text-secondary)">MPPT Strings</span>
-                            <strong class="text-[11px] font-bold text-(--accent)"
+                            <strong class="text-[11px] font-bold text-(--accent-text)"
                                 x-text="electricalDesign.summary"></strong>
                         </div>
                         <div class="p-1.5 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
@@ -1061,7 +1061,7 @@
                         </div>
 
                         <button type="button" @click="nearbyEnabled = !nearbyEnabled" :aria-pressed="nearbyEnabled"
-                            :class="nearbyEnabled ? 'border-(--accent) bg-(--accent-bg) text-(--accent)' :
+                            :class="nearbyEnabled ? 'border-(--accent-border) bg-(--accent-bg) text-(--accent-text)' :
                                 'border-(--border-subtle) bg-(--surface-glass) text-(--text-secondary)'"
                             class="px-2 py-0.5 rounded-md border text-[10px] font-medium cursor-pointer transition-colors"
                             x-text="nearbyEnabled ? 'Layer On' : 'Layer Off'">
@@ -1077,7 +1077,7 @@
                         </div>
                         <div class="p-2 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
                             <span class="block text-[9px] text-(--text-secondary)">Grid Pool</span>
-                            <strong class="text-xs font-bold text-(--accent)"
+                            <strong class="text-xs font-bold text-(--accent-text)"
                                 x-text="`${nearbySummary.communityKw.toFixed(1)} kWp`"></strong>
                         </div>
                         <div class="p-2 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
@@ -1092,7 +1092,7 @@
                         <div class="space-y-1 max-h-28 overflow-y-auto pr-0.5">
                             <template x-for="neighbor in nearbyNeighbors" :key="neighbor.id">
                                 <button type="button" @click="focusNeighborSite(neighbor)"
-                                    class="w-full text-left flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-(--surface-glass) border border-transparent hover:border-(--accent) hover:bg-(--accent-bg) transition-colors cursor-pointer">
+                                    class="w-full text-left flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-(--surface-glass) border border-transparent hover:border-(--accent-border) hover:bg-(--accent-bg) transition-colors cursor-pointer">
                                     <div class="min-w-0">
                                         <p class="text-[11px] font-medium text-(--text-primary) truncate"
                                             x-text="neighbor.building_name"></p>
@@ -1117,7 +1117,7 @@
             <div class="grid grid-cols-2 gap-2 shrink-0">
                 <button type="button" @click="exportEngineeringPdf()"
                     :disabled="pdfLoading || !hasRoof || activePanelCount === 0"
-                    class="py-2.5 px-3 rounded-xl bg-(--success) text-(--surface-primary) hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-bold transition-colors duration-200 cursor-pointer flex items-center justify-center gap-1.5">
+                    class="py-2.5 px-3 rounded-xl bg-(--accent) text-(--text-primary) hover:bg-(--accent-primary-hover) disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-bold transition-colors duration-200 cursor-pointer flex items-center justify-center gap-1.5">
                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="13" height="13"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -1261,7 +1261,7 @@
             {{-- OAuth Providers (Google & GitHub) --}}
             <div class="space-y-3 my-6">
                 <button type="button" @click="selectProvider('google')" :disabled="authLoading"
-                    class="w-full flex items-center gap-3 border border-(--border-subtle) px-4 py-3 rounded-xl bg-(--surface-secondary) text-(--text-primary) transition-all duration-200 hover:bg-(--surface-hover) hover:border-(--accent)/50 disabled:opacity-60 cursor-pointer">
+                    class="w-full flex items-center gap-3 border border-(--border-subtle) px-4 py-3 rounded-xl bg-(--surface-secondary) text-(--text-primary) transition-all duration-200 hover:bg-(--surface-hover) hover:border-(--accent-border)/50 disabled:opacity-60 cursor-pointer">
                     <svg class="h-4 w-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24">
                         <path fill="#4285F4"
                             d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.26Z" />
@@ -1279,7 +1279,7 @@
                 </button>
 
                 <button type="button" @click="selectProvider('github')" :disabled="authLoading"
-                    class="w-full flex items-center gap-3 border border-(--border-subtle) px-4 py-3 rounded-xl bg-(--surface-secondary) text-(--text-primary) transition-all duration-200 hover:bg-(--surface-hover) hover:border-(--accent)/50 disabled:opacity-60 cursor-pointer">
+                    class="w-full flex items-center gap-3 border border-(--border-subtle) px-4 py-3 rounded-xl bg-(--surface-secondary) text-(--text-primary) transition-all duration-200 hover:bg-(--surface-hover) hover:border-(--accent-border)/50 disabled:opacity-60 cursor-pointer">
                     <svg class="h-4 w-4 shrink-0 fill-current" aria-hidden="true" viewBox="0 0 24 24">
                         <path
                             d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
@@ -1328,7 +1328,7 @@
             </div>
 
             <button type="button" @click="saveCurrentProject()" :disabled="savingProject"
-                class="w-full py-2 px-3 rounded-xl border border-(--accent) bg-(--accent-bg) text-(--accent) hover:bg-(--accent) hover:text-(--text-primary) disabled:opacity-50 disabled:cursor-wait text-xs font-semibold transition-colors cursor-pointer"
+                class="w-full py-2 px-3 rounded-xl border border-(--accent-border) bg-(--accent-bg) text-(--accent-text) hover:bg-(--accent) hover:text-(--text-primary) disabled:opacity-50 disabled:cursor-wait text-xs font-semibold transition-colors cursor-pointer"
                 x-text="savingProject ? 'Saving Active Roof Survey...' : '+ Save Active Roof Survey'">
             </button>
 
@@ -1350,7 +1350,7 @@
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <button type="button" @click="openSavedProject(proj)"
-                                class="px-2.5 py-1 rounded-lg bg-(--accent-bg) border border-(--accent) text-(--accent) text-[11px] font-medium hover:bg-(--accent) hover:text-(--text-primary) cursor-pointer transition-colors">
+                                class="px-2.5 py-1 rounded-lg bg-(--accent-bg) border border-(--accent-border) text-(--accent-text) text-[11px] font-medium hover:bg-(--accent) hover:text-(--text-primary) cursor-pointer transition-colors">
                                 Load
                             </button>
                             <button type="button" @click="deleteSavedProject(proj.id)"
@@ -1406,7 +1406,7 @@
                 </svg>
 
                 <!-- Info / Confirm Icon -->
-                <svg x-show="alert.type === 'info' || alert.type === 'confirm'" class="text-(--accent) shrink-0"
+                <svg x-show="alert.type === 'info' || alert.type === 'confirm'" class="text-(--accent-text) shrink-0"
                     aria-hidden="true" width="18" height="18" viewBox="2 2 20 20">
                     <g fill="currentColor">
                         <path fill-opacity="0.4"

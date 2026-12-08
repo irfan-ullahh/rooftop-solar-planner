@@ -98,7 +98,7 @@ Financials include 0.55%/yr degradation, 1% annual O&M, a year-13 inverter reser
 
 ## Design system
 
-Soft Obsidian `#09090b` canvas, smoked-glass cards, **Soft Emerald** `#34d399` for savings/success, **Glacier Cyan** `#38bdf8` for geometry and live collaboration, **Warm Sand** `#fde68a` for capacity/yield. Tokens live in `resources/css/app.css` and include the full Builder Day blueprint aliases.
+Soft Obsidian `#09090b` canvas, smoked-glass cards, **brand navy** `#1A467B` for primary actions and savings, **brand red** `#D1343E` for collaboration and live accents, and warm sand `#fde68a` for capacity/yield. Solid fills use the exact logo colors; lighter tints of the same hues keep text, icons and map lines readable on the dark canvas. Tokens live in `resources/css/app.css` and include the full Builder Day blueprint aliases.
 
 UI:
 

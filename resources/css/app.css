@@ -21,9 +21,11 @@
 }
 
 /*
- * SolarVision design tokens — README "Soft Obsidian" system.
- * Soft Obsidian #09090b • Smoked Glass • Soft Emerald #34d399
- * Glacier Cyan #38bdf8 • Warm Sand #fde68a
+ * SolarVision design tokens — Soft Obsidian canvas with logo branding.
+ * Canvas #09090b • Primary #1A467B • Secondary #D1343E
+ *
+ * The exact logo colors are used for solid fills; lighter tints of the same
+ * hues keep text, icons and map lines readable against the dark canvas.
  */
 :root {
     --surface-canvas: #09090b;
@@ -39,23 +41,37 @@
     --text-secondary: #a1a1aa;
     --text-muted: #71717a;
 
-    --accent: #34d399;
-    --accent-bg: rgba(52, 211, 153, 0.14);
+    /* Brand palette — logo colors */
+    --brand-primary: #1a467b;
+    --brand-primary-hover: #22558f;
+    --brand-primary-soft: rgba(26, 70, 123, 0.24);
+    --brand-primary-tint: #6aa6e0;
 
-    --cyan: #38bdf8;
-    --cyan-bg: rgba(56, 189, 248, 0.14);
+    --brand-secondary: #d1343e;
+    --brand-secondary-hover: #e04751;
+    --brand-secondary-soft: rgba(209, 52, 62, 0.2);
+    --brand-secondary-tint: #f06a72;
+
+    /* Solid fills use the exact logo colors; text and lines use readable tints. */
+    --accent: var(--brand-primary);
+    --accent-bg: var(--brand-primary-soft);
+    --accent-text: var(--brand-primary-tint);
+    --accent-border: #3a70b0;
+
+    --cyan: var(--brand-secondary-tint);
+    --cyan-bg: var(--brand-secondary-soft);
 
     --sand: #fde68a;
     --sand-bg: rgba(253, 230, 138, 0.14);
 
-    --success: #34d399;
-    --success-bg: rgba(16, 185, 129, 0.15);
+    --success: var(--brand-primary-tint);
+    --success-bg: rgba(26, 70, 123, 0.22);
 
     --warning: #fbbf24;
     --warning-bg: rgba(245, 158, 11, 0.15);
 
-    --error: #f87171;
-    --error-bg: rgba(239, 68, 68, 0.15);
+    --error: var(--brand-secondary-tint);
+    --error-bg: var(--brand-secondary-soft);
 
     /* Blueprint aliases (Supabase Builder Day spec) */
     --surface-elevated: #111114;
@@ -63,21 +79,21 @@
     --surface-card: rgba(24, 24, 27, 0.72);
     --surface-card-hover: rgba(39, 39, 42, 0.65);
     --border-muted: rgba(255, 255, 255, 0.14);
-    --border-focus: rgba(52, 211, 153, 0.45);
+    --border-focus: rgba(106, 166, 224, 0.55);
     --text-inverse: #09090b;
-    --accent-primary: var(--accent);
-    --accent-primary-hover: #10b981;
-    --accent-primary-soft: var(--accent-bg);
-    --accent-geometry: var(--cyan);
-    --accent-geometry-soft: var(--cyan-bg);
+    --accent-primary: var(--brand-primary-tint);
+    --accent-primary-hover: var(--brand-primary-hover);
+    --accent-primary-soft: var(--brand-primary-soft);
+    --accent-geometry: var(--brand-primary-tint);
+    --accent-geometry-soft: var(--brand-primary-soft);
     --accent-solar-warm: var(--sand);
     --accent-solar-warm-soft: var(--sand-bg);
-    --status-live: var(--success);
-    --map-neighbor-roof: var(--success);
-    --map-neighbor-fill: rgba(52, 211, 153, 0.16);
-    --map-active-roof: var(--cyan);
-    --map-panel-fill: rgba(56, 189, 248, 0.32);
-    --map-panel-stroke: rgba(186, 230, 253, 0.65);
+    --status-live: var(--brand-secondary-tint);
+    --map-neighbor-roof: var(--brand-secondary-tint);
+    --map-neighbor-fill: rgba(209, 52, 62, 0.16);
+    --map-active-roof: var(--brand-primary-tint);
+    --map-panel-fill: rgba(106, 166, 224, 0.3);
+    --map-panel-stroke: rgba(191, 219, 254, 0.7);
     --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.55);
     --font-sans: 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -286,8 +302,8 @@ html {
     border-radius: 9999px;
     background: var(--cyan);
     box-shadow:
-        0 0 0 3px rgba(56, 189, 248, 0.22),
-        0 0 14px rgba(56, 189, 248, 0.75);
+        0 0 0 3px rgba(240, 106, 114, 0.22),
+        0 0 14px rgba(240, 106, 114, 0.75);
     animation: peerCursorPulse 1.8s ease-in-out infinite;
 }
 
@@ -296,7 +312,7 @@ html {
     font-weight: 600;
     color: var(--text-primary);
     background: rgba(9, 9, 11, 0.86);
-    border: 1px solid rgba(56, 189, 248, 0.4);
+    border: 1px solid rgba(240, 106, 114, 0.45);
     padding: 1px 7px;
     border-radius: 9999px;
     backdrop-filter: blur(8px);
