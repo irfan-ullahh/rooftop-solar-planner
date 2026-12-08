@@ -323,7 +323,7 @@
 
 <div class="print-bar">
     <div>
-        <strong>SolarVision Engineering Proposal</strong>
+        <strong>Elite Vision Engineering Proposal</strong>
         <span style="opacity: 0.75; margin-left: 8px; font-size: 11px;">Ready for A4 Print or Save as PDF</span>
     </div>
     <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
@@ -519,7 +519,7 @@
     @endif
 
     <div class="footer">
-        <span>Prepared via SolarVision CAD &bull; Elite Vision Software &amp; Energy Engineering</span>
+        <span>Prepared by Elite Vision Software &amp; Energy Engineering</span>
         <span>Indicative engineering &amp; financial estimate subject to site structural &amp; feeder inspection.</span>
     </div>
 </div>

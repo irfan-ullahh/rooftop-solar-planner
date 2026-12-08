@@ -142,7 +142,7 @@ function drawFooter(doc, pageCount) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(7);
         doc.setTextColor(...MUTED);
-        doc.text('SolarVision • Supabase PostGIS + Realtime + Edge Functions + Storage', 16, 287.5);
+        doc.text('Elite Vision • Supabase PostGIS + Realtime + Edge Functions + Storage', 16, 287.5);
         doc.text(`Page ${page} of ${total}`, 194, 287.5, { align: 'right' });
     }
     return pageCount;
@@ -162,7 +162,7 @@ export async function buildProposalPdf(payload = {}) {
     doc.setTextColor(244, 244, 245);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(18);
-    doc.text('SolarVision', 16, 13);
+    doc.text('Elite Vision', 16, 13);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
     doc.setTextColor(161, 161, 170);

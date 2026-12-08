@@ -1,9 +1,9 @@
-# SolarVision — Peshawar Rooftop Solar & Microgrid Planner
+# Elite Vision — Peshawar Rooftop Solar & Microgrid Planner
 
 > **Supabase Builder Day · Peshawar · December 2026**
 > Draw a roof on satellite imagery → pack 585 W panels with real shading math → audit it with an Edge Function → share the design live → export a signed engineering PDF.
 
-SolarVision is a full-bleed satellite roof planner for Pakistan's 60 Rs/kWh tariff reality. Every roof is stored as a real PostGIS `geography(Polygon, 4326)`, every neighbourhood is a `ST_DWithin` radius query, every co-design room runs on Supabase Realtime, and every proposal PDF lives in a **private** Supabase Storage bucket behind signed URLs.
+Elite Vision is a full-bleed satellite roof planner for Pakistan's 60 Rs/kWh tariff reality. Every roof is stored as a real PostGIS `geography(Polygon, 4326)`, every neighbourhood is a `ST_DWithin` radius query, every co-design room runs on Supabase Realtime, and every proposal PDF lives in a **private** Supabase Storage bucket behind signed URLs.
 
 ---
 

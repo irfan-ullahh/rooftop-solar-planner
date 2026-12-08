@@ -2,10 +2,10 @@ import { supabase } from './supabase';
 
 const TAB_ID = (() => {
     try {
-        const existing = sessionStorage.getItem('solarvision:tab_id');
+        const existing = sessionStorage.getItem('elite-vision:tab_id');
         if (existing) return existing;
         const id = Math.random().toString(36).slice(2, 10);
-        sessionStorage.setItem('solarvision:tab_id', id);
+        sessionStorage.setItem('elite-vision:tab_id', id);
         return id;
     } catch {
         return Math.random().toString(36).slice(2, 10);

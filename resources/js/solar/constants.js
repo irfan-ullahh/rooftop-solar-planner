@@ -32,9 +32,9 @@ export const SEASONAL_MONTHS = Object.freeze([
     { label: 'D', full: 'December', weight: 0.68 },
 ]);
 
-export const RECENT_SEARCHES_KEY = 'solarvision:recent_searches';
-export const GUEST_DRAFT_KEY = 'solarvision:guest_draft';
-export const PENDING_SAVE_KEY = 'solarvision:pending_save';
+export const RECENT_SEARCHES_KEY = 'elite-vision:recent_searches';
+export const GUEST_DRAFT_KEY = 'elite-vision:guest_draft';
+export const PENDING_SAVE_KEY = 'elite-vision:pending_save';
 export const MAX_RECENT_SEARCHES = 6;
 export const MAX_UNDO_STEPS = 25;
 export const MAX_RENDERED_PANELS = 5000;

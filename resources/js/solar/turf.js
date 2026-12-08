@@ -1,4 +1,4 @@
-// Only the Turf modules SolarVision actually needs. Importing the `@turf/turf`
+// Only the Turf modules Elite Vision actually needs. Importing the `@turf/turf`
 // meta-package pulls in ~100 modules and roughly half the JS bundle.
 export { default as area } from '@turf/area';
 export { default as bbox } from '@turf/bbox';

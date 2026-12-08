@@ -1,10 +1,10 @@
 import Alpine from 'alpinejs';
 import L from 'leaflet';
-import { registerSolarVision } from './solar-vision';
+import { registerEliteVision } from './elite-vision';
 
 window.Alpine = Alpine;
 window.L = L;
 
-registerSolarVision(Alpine);
+registerEliteVision(Alpine);
 
 Alpine.start();

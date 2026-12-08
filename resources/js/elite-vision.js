@@ -34,7 +34,7 @@ import {
     escapeHtml,
 } from './solar/format';
 
-export function registerSolarVision(Alpine) {
+export function registerEliteVision(Alpine) {
     const CARTO_KEY = 'cb1_58l9_1_86bbdf511fd4dc50df84b18d';
     const ESRI_BASE = 'https://server.arcgisonline.com/ArcGIS/rest/services';
 
@@ -238,7 +238,7 @@ export function registerSolarVision(Alpine) {
         return new SolarCanvasLayer();
     };
 
-    Alpine.data('solarVisionApp', () => {
+    Alpine.data('eliteVisionApp', () => {
         // Non-reactive Leaflet & internal controller references (never wrapped in Alpine Proxy)
         let map = null;
         let tileLayers = {};
@@ -472,7 +472,7 @@ export function registerSolarVision(Alpine) {
                     this.renderNearbyMicrogrid();
                 });
 
-                window.SolarVision = {
+                window.EliteVision = {
                     getPayload: () => this.getProjectPayload(),
                     loadPayload: (payload) => this.loadProjectPayload(payload),
                     refreshNearby: () => this.refreshNearbyMicrogrid(),
@@ -2017,7 +2017,7 @@ export function registerSolarVision(Alpine) {
                     this.savedProjects = [saved, ...this.savedProjects.filter((p) => p.id !== saved.id)];
                     this.clearGuestDraft();
                     this.refreshNearbyMicrogrid();
-                    window.dispatchEvent(new CustomEvent('solarvision:save', { detail: saved }));
+                    window.dispatchEvent(new CustomEvent('elite-vision:save', { detail: saved }));
                     window.showAlert(
                         `${isUpdate ? 'Updated' : 'Saved'} "${saved.building_name}" (${saved.system_kw} kWp)`,
                         'success'
@@ -2197,7 +2197,7 @@ export function registerSolarVision(Alpine) {
                 }
 
                 const payload = this.getProjectPayload();
-                window.dispatchEvent(new CustomEvent('solarvision:export', { detail: payload }));
+                window.dispatchEvent(new CustomEvent('elite-vision:export', { detail: payload }));
 
                 const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
@@ -3154,13 +3154,13 @@ export function registerSolarVision(Alpine) {
 }
 
 window.showAlert = (message, type = 'success', duration = 4000) => {
-    window.dispatchEvent(new CustomEvent('solarvision:alert', {
+    window.dispatchEvent(new CustomEvent('elite-vision:alert', {
         detail: { message, type, duration }
     }));
 };
 
 window.showConfirm = (message) => new Promise((resolve) => {
-    window.dispatchEvent(new CustomEvent('solarvision:alert', {
+    window.dispatchEvent(new CustomEvent('elite-vision:alert', {
         detail: {
             type: 'confirm',
             message,

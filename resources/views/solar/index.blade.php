@@ -3,16 +3,26 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Satellite solar roof layout, capacity estimation, and solar engineering planner by Elite Vision.">
+    <meta name="theme-color" content="#09090c">
+    <meta name="color-scheme" content="dark">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Elite Vision — Rooftop Solar Planner">
+    <meta property="og:description"
+        content="Satellite solar roof layout, capacity estimation, and solar engineering planner by Elite Vision.">
+    <link rel="icon" type="image/webp" href="{{ asset('images/elite-vision.webp') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/elite-vision.webp') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>SolarVision — Roof Solar Capacity & Microgrid Planner</title>
+    <title>Elite Vision — Roof Solar Capacity & Microgrid Planner</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body
     class="bg-(--surface-canvas) text-(--text-primary) antialiased selection:bg-(--accent-bg) selection:text-(--accent-text)"
-    x-data="solarVisionApp" @keydown.escape.window="handleEscapeKey()" @keydown.enter.window="handleEnterKey($event)"
+    x-data="eliteVisionApp" @keydown.escape.window="handleEscapeKey()" @keydown.enter.window="handleEnterKey($event)"
     @keydown.ctrl.z.window.prevent="undoLastAction()" @keydown.meta.z.window.prevent="undoLastAction()"
     @keydown.ctrl.k.window.prevent="focusSearch()" @keydown.meta.k.window.prevent="focusSearch()"
     @keydown.window="
@@ -45,8 +55,8 @@
                             <img class="sm:w-8 w-7 shrink-0" src="{{ asset('images/elite-vision.webp') }}"
                                 alt="Elite Vision">
                             <div class="leading-none sm:inline hidden">
-                                <h1 class="text-sm font-bold text-(--text-primary)">SolarVision</h1>
-                                <p class="text-[11px] text-(--text-secondary)">By Elite Vision</p>
+                                <h1 class="text-sm font-bold text-(--text-primary)">Elite Vision</h1>
+                                <p class="text-[11px] text-(--text-secondary)">Rooftop Solar Planner</p>
                             </div>
                         </div>
 
@@ -89,8 +99,8 @@
                             <button x-show="searchQuery.length > 0" type="button" @click="clearSearchInput()"
                                 aria-label="Clear search" style="display: none;"
                                 class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-hover) cursor-pointer transition-colors">
-                                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
                                     stroke-linejoin="round">
                                     <line x1="18" x2="6" y1="6" y2="18"></line>
                                     <line x1="6" x2="18" y1="6" y2="18"></line>
@@ -112,7 +122,8 @@
                             <span
                                 class="px-2 py-1 rounded-md border border-(--cyan)/40 bg-(--cyan-bg) text-[10px] font-medium text-(--cyan)">PostGIS
                                 500 m</span>
-                            <button type="button" x-show="liveRoomCode" style="display: none;" @click="shareOpen = true"
+                            <button type="button" x-show="liveRoomCode" style="display: none;"
+                                @click="shareOpen = true"
                                 :aria-label="`Open live co-design room with ${peersCount} peers`"
                                 class="px-2 py-1 rounded-md border border-(--cyan)/50 bg-(--cyan-bg) text-[10px] font-medium text-(--cyan) flex items-center gap-1.5 cursor-pointer hover:border-(--cyan) transition-colors">
                                 <span class="h-1.5 w-1.5 rounded-full bg-(--cyan) animate-pulse"
@@ -127,7 +138,8 @@
                             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="12"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8" />
+                                <path
+                                    d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8" />
                             </svg>
                             <span x-text="aiAuditLoading ? 'Auditing…' : 'Run AI Audit'"></span>
                         </button>
@@ -732,8 +744,7 @@
                         x-for="tab in [{ id: 'overview', label: 'Overview' }, { id: 'engineering', label: 'Engineering' }, { id: 'grid', label: 'Grid' }]"
                         :key="tab.id">
                         <button type="button" @click="drawerTab = tab.id" :aria-pressed="drawerTab === tab.id"
-                            :class="drawerTab === tab.id
-                                ?
+                            :class="drawerTab === tab.id ?
                                 'border-(--accent-border) bg-(--accent-bg) text-(--accent-text)' :
                                 'border-transparent text-(--text-secondary) hover:text-(--text-primary)'"
                             class="py-1.5 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer"
@@ -743,373 +754,384 @@
 
                 <div x-show="drawerTab === 'overview'" class="space-y-3">
 
-                <!-- Selected Roof Info -->
-                <div
-                    class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) flex items-center justify-between gap-3">
-                    <div class="min-w-0 flex-1">
-                        <input type="text" x-model="roofName" aria-label="Building or roof name"
-                            class="w-full bg-transparent text-xs font-semibold text-(--text-primary) truncate outline-none border-b border-transparent focus:border-(--accent-border) transition-colors" />
-                        <p class="text-[11px] text-(--text-secondary) mt-0.5"
-                            x-text="hasRoof
+                    <!-- Selected Roof Info -->
+                    <div
+                        class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <input type="text" x-model="roofName" aria-label="Building or roof name"
+                                class="w-full bg-transparent text-xs font-semibold text-(--text-primary) truncate outline-none border-b border-transparent focus:border-(--accent-border) transition-colors" />
+                            <p class="text-[11px] text-(--text-secondary) mt-0.5"
+                                x-text="hasRoof
                                 ? `Azimuth ${roofAzimuth}° ${roofCardinal} • ${obstacles.length} Obstacle${obstacles.length === 1 ? '' : 's'}`
                                 : 'Click Draw tool (or press D) to outline any roof'">
-                        </p>
-                    </div>
-                    <span class="text-xs font-bold text-(--text-primary) shrink-0"
-                        x-text="`${Math.round(grossRoofArea)} m²`"></span>
-                </div>
-
-                <!-- 2x2 Bento KPI Grid -->
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary)">
-                        <span class="text-[11px] text-(--text-secondary)">Usable Area</span>
-                        <p class="text-lg font-bold text-(--text-primary) mt-1 leading-none">
-                            <span x-text="Math.round(usableRoofArea)"></span>
-                            <span class="text-xs font-normal text-(--text-secondary)">m²</span>
-                        </p>
-                        <span class="block text-[10px] text-(--text-muted) mt-1.5"
-                            x-text="`${setbackPct}% setback${obstacleArea > 0 ? ` • -${Math.round(obstacleArea)}m²` : ''}`"></span>
+                            </p>
+                        </div>
+                        <span class="text-xs font-bold text-(--text-primary) shrink-0"
+                            x-text="`${Math.round(grossRoofArea)} m²`"></span>
                     </div>
 
-                    <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary)">
-                        <span class="text-[11px] text-(--text-secondary)">Panel Count</span>
-                        <p class="text-lg font-bold text-(--text-primary) mt-1 leading-none">
-                            <span x-text="activePanelCount"></span>
-                            <span class="text-xs font-normal text-(--text-secondary)">units</span>
-                        </p>
-                        <span class="block text-[10px] text-(--accent-text) mt-1.5"
-                            x-text="disabledPanels.length > 0
+                    <!-- 2x2 Bento KPI Grid -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary)">
+                            <span class="text-[11px] text-(--text-secondary)">Usable Area</span>
+                            <p class="text-lg font-bold text-(--text-primary) mt-1 leading-none">
+                                <span x-text="Math.round(usableRoofArea)"></span>
+                                <span class="text-xs font-normal text-(--text-secondary)">m²</span>
+                            </p>
+                            <span class="block text-[10px] text-(--text-muted) mt-1.5"
+                                x-text="`${setbackPct}% setback${obstacleArea > 0 ? ` • -${Math.round(obstacleArea)}m²` : ''}`"></span>
+                        </div>
+
+                        <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary)">
+                            <span class="text-[11px] text-(--text-secondary)">Panel Count</span>
+                            <p class="text-lg font-bold text-(--text-primary) mt-1 leading-none">
+                                <span x-text="activePanelCount"></span>
+                                <span class="text-xs font-normal text-(--text-secondary)">units</span>
+                            </p>
+                            <span class="block text-[10px] text-(--accent-text) mt-1.5"
+                                x-text="disabledPanels.length > 0
                                 ? `${selectedWattage}W (${disabledPanels.length} muted)`
                                 : `${selectedWattage}W Mono N-Type`"></span>
-                    </div>
-
-                    <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary)">
-                        <span class="text-[11px] text-(--text-secondary)">System Capacity</span>
-                        <p class="text-lg font-bold text-(--accent-text) mt-1 leading-none">
-                            <span x-text="systemKw.toFixed(1)"></span>
-                            <span class="text-xs font-normal text-(--text-secondary)">kWp</span>
-                        </p>
-                        <span class="block text-[10px] text-(--success) mt-1.5"
-                            x-text="`${(tiltEfficiency * 100).toFixed(1)}% tilt efficiency`"></span>
-                    </div>
-
-                    <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary)">
-                        <span class="text-[11px] text-(--text-secondary)">Annual Yield</span>
-                        <p class="text-lg font-bold text-(--text-primary) mt-1 leading-none">
-                            <span x-text="annualYieldMwh.toFixed(1)"></span>
-                            <span class="text-xs font-normal text-(--text-secondary)">MWh</span>
-                        </p>
-                        <span class="block text-[10px] text-(--text-muted) mt-1.5"
-                            x-text="`${co2OffsetTons.toFixed(1)} t CO₂ offset/yr`"></span>
-                    </div>
-                </div>
-
-                <!-- Financial Estimate -->
-                <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) space-y-2 text-xs">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <span class="block text-[10px] text-(--text-secondary)">Est. Monthly Savings</span>
-                            <strong class="text-sm font-bold text-(--text-primary)"
-                                x-text="`Rs ${formatPKR(monthlySavingsPkr)} / mo`"></strong>
                         </div>
-                        <div class="h-7 w-px bg-(--border-subtle)" aria-hidden="true"></div>
-                        <div class="text-right">
-                            <span class="block text-[10px] text-(--text-secondary)">Payback Period</span>
-                            <strong class="text-sm font-bold text-(--success)"
-                                x-text="paybackYears > 0 ? `${paybackYears.toFixed(1)} Years` : '—'"></strong>
+
+                        <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary)">
+                            <span class="text-[11px] text-(--text-secondary)">System Capacity</span>
+                            <p class="text-lg font-bold text-(--accent-text) mt-1 leading-none">
+                                <span x-text="systemKw.toFixed(1)"></span>
+                                <span class="text-xs font-normal text-(--text-secondary)">kWp</span>
+                            </p>
+                            <span class="block text-[10px] text-(--success) mt-1.5"
+                                x-text="`${(tiltEfficiency * 100).toFixed(1)}% tilt efficiency`"></span>
+                        </div>
+
+                        <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary)">
+                            <span class="text-[11px] text-(--text-secondary)">Annual Yield</span>
+                            <p class="text-lg font-bold text-(--text-primary) mt-1 leading-none">
+                                <span x-text="annualYieldMwh.toFixed(1)"></span>
+                                <span class="text-xs font-normal text-(--text-secondary)">MWh</span>
+                            </p>
+                            <span class="block text-[10px] text-(--text-muted) mt-1.5"
+                                x-text="`${co2OffsetTons.toFixed(1)} t CO₂ offset/yr`"></span>
                         </div>
                     </div>
+
+                    <!-- Financial Estimate -->
                     <div
-                        class="pt-1.5 border-t border-(--border-subtle) flex items-center justify-between text-[10px] text-(--text-secondary)">
-                        <span x-text="`Turnkey CAPEX: Rs ${formatPKR(totalCostPkr)}`"></span>
-                        <label class="flex items-center gap-1">
-                            <span>Tariff:</span>
-                            <input type="number" min="15" max="150" step="1"
-                                x-model.number="tariffPkrPerKwh" aria-label="Electricity tariff in PKR per kWh"
-                                class="w-11 px-1 py-0.5 rounded bg-(--surface-glass) border border-(--border-subtle) text-(--text-primary) text-right font-medium outline-none focus:border-(--accent-border)" />
-                            <span>Rs/kWh</span>
-                        </label>
+                        class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) space-y-2 text-xs">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="block text-[10px] text-(--text-secondary)">Est. Monthly Savings</span>
+                                <strong class="text-sm font-bold text-(--text-primary)"
+                                    x-text="`Rs ${formatPKR(monthlySavingsPkr)} / mo`"></strong>
+                            </div>
+                            <div class="h-7 w-px bg-(--border-subtle)" aria-hidden="true"></div>
+                            <div class="text-right">
+                                <span class="block text-[10px] text-(--text-secondary)">Payback Period</span>
+                                <strong class="text-sm font-bold text-(--success)"
+                                    x-text="paybackYears > 0 ? `${paybackYears.toFixed(1)} Years` : '—'"></strong>
+                            </div>
+                        </div>
+                        <div
+                            class="pt-1.5 border-t border-(--border-subtle) flex items-center justify-between text-[10px] text-(--text-secondary)">
+                            <span x-text="`Turnkey CAPEX: Rs ${formatPKR(totalCostPkr)}`"></span>
+                            <label class="flex items-center gap-1">
+                                <span>Tariff:</span>
+                                <input type="number" min="15" max="150" step="1"
+                                    x-model.number="tariffPkrPerKwh" aria-label="Electricity tariff in PKR per kWh"
+                                    class="w-11 px-1 py-0.5 rounded bg-(--surface-glass) border border-(--border-subtle) text-(--text-primary) text-right font-medium outline-none focus:border-(--accent-border)" />
+                                <span>Rs/kWh</span>
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <!-- NEPRA Split-Tariff & Self-Consumption Controls -->
-<div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) space-y-2.5">
-    <div class="flex items-center justify-between text-[11px]">
-        <label for="self-consumption-slider" class="font-medium text-(--text-secondary)">
-            Daytime Self-Consumption
-        </label>
-        <span class="font-bold text-(--accent-text)" x-text="`${selfConsumptionPct}%`"></span>
-    </div>
+                    <!-- NEPRA Split-Tariff & Self-Consumption Controls -->
+                    <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) space-y-2.5">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <label for="self-consumption-slider" class="font-medium text-(--text-secondary)">
+                                Daytime Self-Consumption
+                            </label>
+                            <span class="font-bold text-(--accent-text)" x-text="`${selfConsumptionPct}%`"></span>
+                        </div>
 
-    <input id="self-consumption-slider" type="range" min="20" max="100" step="5"
-        x-model.number="selfConsumptionPct"
-        class="w-full h-1.5 rounded-full bg-(--surface-hover) accent-(--accent-text) cursor-pointer">
+                        <input id="self-consumption-slider" type="range" min="20" max="100"
+                            step="5" x-model.number="selfConsumptionPct"
+                            class="w-full h-1.5 rounded-full bg-(--surface-hover) accent-(--accent-text) cursor-pointer">
 
-    <div class="flex items-center justify-between gap-2 text-[10px] text-(--text-secondary)">
-        <div class="flex items-center gap-1">
-            <button type="button" @click="selfConsumptionPct = 55; exportTariffPkrPerKwh = 11"
-                class="px-1.5 py-0.5 rounded border border-(--border-subtle) hover:border-(--accent-border) hover:text-(--text-primary) transition cursor-pointer">
-                Home 55%
-            </button>
-            <button type="button" @click="selfConsumptionPct = 80; exportTariffPkrPerKwh = 11"
-                class="px-1.5 py-0.5 rounded border border-(--border-subtle) hover:border-(--accent-border) hover:text-(--text-primary) transition cursor-pointer">
-                Commercial 80%
-            </button>
-        </div>
+                        <div class="flex items-center justify-between gap-2 text-[10px] text-(--text-secondary)">
+                            <div class="flex items-center gap-1">
+                                <button type="button" @click="selfConsumptionPct = 55; exportTariffPkrPerKwh = 11"
+                                    class="px-1.5 py-0.5 rounded border border-(--border-subtle) hover:border-(--accent-border) hover:text-(--text-primary) transition cursor-pointer">
+                                    Home 55%
+                                </button>
+                                <button type="button" @click="selfConsumptionPct = 80; exportTariffPkrPerKwh = 11"
+                                    class="px-1.5 py-0.5 rounded border border-(--border-subtle) hover:border-(--accent-border) hover:text-(--text-primary) transition cursor-pointer">
+                                    Commercial 80%
+                                </button>
+                            </div>
 
-        <label class="flex items-center gap-1">
-            <span>Export:</span>
-            <input type="number" min="0" max="100" step="1" x-model.number="exportTariffPkrPerKwh"
-                aria-label="Export Buyback Tariff in PKR per kWh"
-                class="w-11 px-1.5 py-0.5 text-right font-semibold text-(--text-primary) bg-(--surface-glass) border border-(--border-subtle) rounded focus:outline-none focus:border-(--accent-border)">
-            <span>Rs</span>
-        </label>
-    </div>
+                            <label class="flex items-center gap-1">
+                                <span>Export:</span>
+                                <input type="number" min="0" max="100" step="1"
+                                    x-model.number="exportTariffPkrPerKwh"
+                                    aria-label="Export Buyback Tariff in PKR per kWh"
+                                    class="w-11 px-1.5 py-0.5 text-right font-semibold text-(--text-primary) bg-(--surface-glass) border border-(--border-subtle) rounded focus:outline-none focus:border-(--accent-border)">
+                                <span>Rs</span>
+                            </label>
+                        </div>
 
-    <div x-show="hasRoof && activePanelCount > 0" style="display: none;"
-        class="pt-1.5 border-t border-(--border-subtle) flex items-center justify-between text-[10px]">
-        <span class="text-(--text-secondary)">
-            25-Yr Net: <strong class="text-(--success)" x-text="`Rs ${formatPKR(financial25Year.netSavingsPkr)}`"></strong>
-        </span>
-        <span class="text-(--text-secondary)">
-            LCOE: <strong class="text-(--text-primary)" x-text="`Rs ${financial25Year.lcoePkr}/kWh`"></strong>
-        </span>
-    </div>
-</div>
+                        <div x-show="hasRoof && activePanelCount > 0" style="display: none;"
+                            class="pt-1.5 border-t border-(--border-subtle) flex items-center justify-between text-[10px]">
+                            <span class="text-(--text-secondary)">
+                                25-Yr Net: <strong class="text-(--success)"
+                                    x-text="`Rs ${formatPKR(financial25Year.netSavingsPkr)}`"></strong>
+                            </span>
+                            <span class="text-(--text-secondary)">
+                                LCOE: <strong class="text-(--text-primary)"
+                                    x-text="`Rs ${financial25Year.lcoePkr}/kWh`"></strong>
+                            </span>
+                        </div>
+                    </div>
                 </div>
 
                 <div x-show="drawerTab === 'engineering'" class="space-y-3">
 
-                <!-- Array Parameters -->
-                <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold text-(--text-primary)">Array Parameters</span>
-                        <div class="flex items-center gap-1 text-[10px]">
-                            <button type="button" @click="orientation = 'portrait'"
-                                :class="orientation === 'portrait' ? 'text-(--accent-text) bg-(--accent-bg) border-(--accent-border)' :
-                                    'text-(--text-secondary) border-transparent'"
-                                class="px-1.5 py-0.5 rounded border cursor-pointer transition-colors">
-                                Portrait
-                            </button>
-                            <button type="button" @click="orientation = 'landscape'"
-                                :class="orientation === 'landscape' ? 'text-(--accent-text) bg-(--accent-bg) border-(--accent-border)' :
-                                    'text-(--text-secondary) border-transparent'"
-                                class="px-1.5 py-0.5 rounded border cursor-pointer transition-colors">
-                                Landscape
-                            </button>
+                    <!-- Array Parameters -->
+                    <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-(--text-primary)">Array Parameters</span>
+                            <div class="flex items-center gap-1 text-[10px]">
+                                <button type="button" @click="orientation = 'portrait'"
+                                    :class="orientation === 'portrait' ?
+                                        'text-(--accent-text) bg-(--accent-bg) border-(--accent-border)' :
+                                        'text-(--text-secondary) border-transparent'"
+                                    class="px-1.5 py-0.5 rounded border cursor-pointer transition-colors">
+                                    Portrait
+                                </button>
+                                <button type="button" @click="orientation = 'landscape'"
+                                    :class="orientation === 'landscape' ?
+                                        'text-(--accent-text) bg-(--accent-bg) border-(--accent-border)' :
+                                        'text-(--text-secondary) border-transparent'"
+                                    class="px-1.5 py-0.5 rounded border cursor-pointer transition-colors">
+                                    Landscape
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px]">
+                                <span class="text-(--text-secondary)">Module Rating</span>
+                                <span class="text-(--text-primary) font-medium"
+                                    x-text="`${selectedWattage} W`"></span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                                <template x-for="watt in [450, 550, 585]" :key="watt">
+                                    <button type="button" @click="selectedWattage = watt"
+                                        :aria-pressed="selectedWattage === watt"
+                                        :class="selectedWattage === watt ?
+                                            'border-(--accent-border) bg-(--accent-bg) text-(--accent-text) font-medium' :
+                                            'border-(--border-subtle) bg-(--surface-glass) text-(--text-secondary) hover:text-(--text-primary)'"
+                                        class="py-1 rounded-lg border transition-colors cursor-pointer"
+                                        x-text="`${watt}W`">
+                                    </button>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px]">
+                                <label for="tilt-slider" class="text-(--text-secondary)">Panel Tilt Angle</label>
+                                <span class="text-(--text-primary) font-medium" x-text="`${tiltAngle}°`"></span>
+                            </div>
+                            <input id="tilt-slider" type="range" min="5" max="40"
+                                x-model.number.debounce.60ms="tiltAngle"
+                                class="w-full h-1.5 rounded-full bg-(--surface-hover) accent-(--accent-text) cursor-pointer">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px]">
+                                <label for="setback-slider" class="text-(--text-secondary)">Obstruction &amp;
+                                    Setback</label>
+                                <span class="text-(--text-primary) font-medium" x-text="`${setbackPct}%`"></span>
+                            </div>
+                            <input id="setback-slider" type="range" min="5" max="35"
+                                x-model.number.debounce.80ms="setbackPct"
+                                class="w-full h-1.5 rounded-full bg-(--surface-hover) accent-(--accent-text) cursor-pointer">
                         </div>
                     </div>
 
-                    <div class="space-y-1.5">
-                        <div class="flex justify-between text-[11px]">
-                            <span class="text-(--text-secondary)">Module Rating</span>
-                            <span class="text-(--text-primary) font-medium" x-text="`${selectedWattage} W`"></span>
+                    <!-- 12-Month Solar Yield Profile -->
+                    <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary)">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-semibold text-(--text-primary)">Monthly Generation</span>
+                            <span class="text-[10px] text-(--text-secondary)"
+                                x-text="`Avg ${formatPKR(monthlyKwh)} kWh / mo`"></span>
                         </div>
-                        <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-                            <template x-for="watt in [450, 550, 585]" :key="watt">
-                                <button type="button" @click="selectedWattage = watt"
-                                    :aria-pressed="selectedWattage === watt"
-                                    :class="selectedWattage === watt ?
-                                        'border-(--accent-border) bg-(--accent-bg) text-(--accent-text) font-medium' :
-                                        'border-(--border-subtle) bg-(--surface-glass) text-(--text-secondary) hover:text-(--text-primary)'"
-                                    class="py-1 rounded-lg border transition-colors cursor-pointer"
-                                    x-text="`${watt}W`">
-                                </button>
+                        <div class="grid grid-cols-12 gap-1.5 items-end h-16">
+                            <template x-for="(bar, idx) in monthlyYieldBars" :key="idx">
+                                <div class="flex flex-col items-center gap-1 h-full justify-end"
+                                    :title="`${bar.fullMonth}: ${formatPKR(bar.kwh)} kWh`">
+                                    <div class="w-full rounded-t bg-(--accent) transition-all duration-200"
+                                        :style="`height: ${bar.heightPct}%`"
+                                        :class="bar.peak ? 'opacity-100' : 'opacity-75'"></div>
+                                    <span class="text-[9px]"
+                                        :class="bar.peak ? 'text-(--text-primary) font-semibold' : 'text-(--text-muted)'"
+                                        x-text="bar.label"></span>
+                                </div>
                             </template>
                         </div>
                     </div>
 
-                    <div class="space-y-1.5">
-                        <div class="flex justify-between text-[11px]">
-                            <label for="tilt-slider" class="text-(--text-secondary)">Panel Tilt Angle</label>
-                            <span class="text-(--text-primary) font-medium" x-text="`${tiltAngle}°`"></span>
+                    <!-- Dynamic Engineering Audit Status -->
+                    <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) space-y-2">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="font-semibold text-(--text-primary) flex items-center gap-1.5">
+                                <span class="h-1.5 w-1.5 rounded-full bg-(--success)" aria-hidden="true"></span>
+                                Engineering Audit Ready
+                            </span>
+                            <span class="text-(--success) text-[10px] font-medium"
+                                x-text="systemKw >= 25 ? '3-Phase PESCO' : 'Net Metering'"></span>
                         </div>
-                        <input id="tilt-slider" type="range" min="5" max="40"
-                            x-model.number.debounce.60ms="tiltAngle"
-                            class="w-full h-1.5 rounded-full bg-(--surface-hover) accent-(--accent-text) cursor-pointer">
-                    </div>
 
-                    <div class="space-y-1.5">
-                        <div class="flex justify-between text-[11px]">
-                            <label for="setback-slider" class="text-(--text-secondary)">Obstruction &amp;
-                                Setback</label>
-                            <span class="text-(--text-primary) font-medium" x-text="`${setbackPct}%`"></span>
-                        </div>
-                        <input id="setback-slider" type="range" min="5" max="35"
-                            x-model.number.debounce.80ms="setbackPct"
-                            class="w-full h-1.5 rounded-full bg-(--surface-hover) accent-(--accent-text) cursor-pointer">
-                    </div>
-                </div>
-
-                <!-- 12-Month Solar Yield Profile -->
-                <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary)">
-                    <div class="flex items-center justify-between mb-2.5">
-                        <span class="text-xs font-semibold text-(--text-primary)">Monthly Generation</span>
-                        <span class="text-[10px] text-(--text-secondary)"
-                            x-text="`Avg ${formatPKR(monthlyKwh)} kWh / mo`"></span>
-                    </div>
-                    <div class="grid grid-cols-12 gap-1.5 items-end h-16">
-                        <template x-for="(bar, idx) in monthlyYieldBars" :key="idx">
-                            <div class="flex flex-col items-center gap-1 h-full justify-end"
-                                :title="`${bar.fullMonth}: ${formatPKR(bar.kwh)} kWh`">
-                                <div class="w-full rounded-t bg-(--accent) transition-all duration-200"
-                                    :style="`height: ${bar.heightPct}%`"
-                                    :class="bar.peak ? 'opacity-100' : 'opacity-75'"></div>
-                                <span class="text-[9px]"
-                                    :class="bar.peak ? 'text-(--text-primary) font-semibold' : 'text-(--text-muted)'"
-                                    x-text="bar.label"></span>
+                        <div x-show="hasRoof && activePanelCount > 0" style="display: none;"
+                            class="grid grid-cols-3 gap-1.5 text-center pt-0.5">
+                            <div class="p-1.5 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
+                                <span class="block text-[9px] text-(--text-secondary)">Row Pitch</span>
+                                <strong class="text-[11px] font-bold text-(--text-primary)"
+                                    x-text="`${rowPitchM.toFixed(2)} m`"></strong>
                             </div>
-                        </template>
-                    </div>
-                </div>
+                            <div class="p-1.5 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
+                                <span class="block text-[9px] text-(--text-secondary)">MPPT Strings</span>
+                                <strong class="text-[11px] font-bold text-(--accent-text)"
+                                    x-text="electricalDesign.summary"></strong>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
+                                <span class="block text-[9px] text-(--text-secondary)">Max String Voc</span>
+                                <strong class="text-[11px] font-bold text-(--text-primary)"
+                                    x-text="`${electricalDesign.vocColdV} V`"></strong>
+                            </div>
+                        </div>
 
-                <!-- Dynamic Engineering Audit Status -->
-                <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) space-y-2">
-                    <div class="flex items-center justify-between text-[11px]">
-                        <span class="font-semibold text-(--text-primary) flex items-center gap-1.5">
-                            <span class="h-1.5 w-1.5 rounded-full bg-(--success)" aria-hidden="true"></span>
-                            Engineering Audit Ready
-                        </span>
-                        <span class="text-(--success) text-[10px] font-medium"
-                            x-text="systemKw >= 25 ? '3-Phase PESCO' : 'Net Metering'"></span>
-                    </div>
-
-                    <div x-show="hasRoof && activePanelCount > 0" style="display: none;"
-                        class="grid grid-cols-3 gap-1.5 text-center pt-0.5">
-                        <div class="p-1.5 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
-                            <span class="block text-[9px] text-(--text-secondary)">Row Pitch</span>
-                            <strong class="text-[11px] font-bold text-(--text-primary)"
-                                x-text="`${rowPitchM.toFixed(2)} m`"></strong>
-                        </div>
-                        <div class="p-1.5 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
-                            <span class="block text-[9px] text-(--text-secondary)">MPPT Strings</span>
-                            <strong class="text-[11px] font-bold text-(--accent-text)"
-                                x-text="electricalDesign.summary"></strong>
-                        </div>
-                        <div class="p-1.5 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
-                            <span class="block text-[9px] text-(--text-secondary)">Max String Voc</span>
-                            <strong class="text-[11px] font-bold text-(--text-primary)"
-                                x-text="`${electricalDesign.vocColdV} V`"></strong>
-                        </div>
+                        <p class="text-[11px] text-(--text-secondary) leading-relaxed" x-text="auditRecommendation">
+                        </p>
                     </div>
 
-                    <p class="text-[11px] text-(--text-secondary) leading-relaxed" x-text="auditRecommendation"></p>
-                </div>
-
-                <!-- Supabase Edge Function AI Structural & Yield Audit -->
-                <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) space-y-2">
-                    <div class="flex items-center justify-between text-[11px]">
-                        <span class="font-semibold text-(--text-primary) flex items-center gap-1.5">
-                            <span class="h-1.5 w-1.5 rounded-full bg-(--cyan)" aria-hidden="true"></span>
-                            AI Solar Audit
-                        </span>
-                        <span class="text-[10px] font-medium"
-                            :class="aiAuditSource === 'supabase-edge' ? 'text-(--success)' : (aiAudit ? 'text-(--sand)' : 'text-(--text-muted)')"
-                            x-text="aiAuditSource === 'supabase-edge'
+                    <!-- Supabase Edge Function AI Structural & Yield Audit -->
+                    <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) space-y-2">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="font-semibold text-(--text-primary) flex items-center gap-1.5">
+                                <span class="h-1.5 w-1.5 rounded-full bg-(--cyan)" aria-hidden="true"></span>
+                                AI Solar Audit
+                            </span>
+                            <span class="text-[10px] font-medium"
+                                :class="aiAuditSource === 'supabase-edge' ? 'text-(--success)' : (aiAudit ? 'text-(--sand)' :
+                                    'text-(--text-muted)')"
+                                x-text="aiAuditSource === 'supabase-edge'
                                 ? 'Edge Function'
                                 : (aiAudit ? 'Local model' : 'Not run')"></span>
-                    </div>
-
-                    <button type="button" @click="runAiAudit()"
-                        :disabled="aiAuditLoading || !hasRoof || activePanelCount === 0"
-                        class="w-full py-1.5 rounded-lg border border-(--cyan)/40 bg-(--cyan-bg) text-(--cyan) hover:bg-(--cyan) hover:text-(--surface-primary) disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-semibold transition-colors cursor-pointer"
-                        x-text="aiAuditLoading ? 'Running Supabase Edge Function…' : 'Run AI Audit'"></button>
-
-                    <template x-if="aiAudit">
-                        <div class="space-y-1.5 text-[11px] leading-relaxed">
-                            <div class="flex items-center justify-between">
-                                <span class="font-semibold text-(--success)"
-                                    x-text="aiAudit.status || 'Pending'"></span>
-                                <span class="text-(--text-muted)"
-                                    x-text="`${Math.round((aiAudit.confidence || 0) * 100)}% confidence`"></span>
-                            </div>
-                            <p class="text-(--text-primary)" x-text="aiAudit.inverter_spec"></p>
-                            <p class="text-(--text-secondary)" x-text="aiAudit.net_metering"></p>
-                            <p class="text-(--text-secondary)" x-text="aiAudit.structural_note"></p>
-                            <template x-if="Array.isArray(aiAudit.warnings) && aiAudit.warnings.length">
-                                <ul class="space-y-0.5 pt-0.5">
-                                    <template x-for="warning in aiAudit.warnings" :key="warning">
-                                        <li class="text-(--sand) flex gap-1.5">
-                                            <span aria-hidden="true">•</span>
-                                            <span x-text="warning"></span>
-                                        </li>
-                                    </template>
-                                </ul>
-                            </template>
                         </div>
-                    </template>
 
-                    <p x-show="aiAuditError" style="display: none;" class="text-[10px] text-(--text-muted)"
-                        x-text="`Edge fallback: ${aiAuditError}`"></p>
-                </div>
+                        <button type="button" @click="runAiAudit()"
+                            :disabled="aiAuditLoading || !hasRoof || activePanelCount === 0"
+                            class="w-full py-1.5 rounded-lg border border-(--cyan)/40 bg-(--cyan-bg) text-(--cyan) hover:bg-(--cyan) hover:text-(--surface-primary) disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-semibold transition-colors cursor-pointer"
+                            x-text="aiAuditLoading ? 'Running Supabase Edge Function…' : 'Run AI Audit'"></button>
+
+                        <template x-if="aiAudit">
+                            <div class="space-y-1.5 text-[11px] leading-relaxed">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-semibold text-(--success)"
+                                        x-text="aiAudit.status || 'Pending'"></span>
+                                    <span class="text-(--text-muted)"
+                                        x-text="`${Math.round((aiAudit.confidence || 0) * 100)}% confidence`"></span>
+                                </div>
+                                <p class="text-(--text-primary)" x-text="aiAudit.inverter_spec"></p>
+                                <p class="text-(--text-secondary)" x-text="aiAudit.net_metering"></p>
+                                <p class="text-(--text-secondary)" x-text="aiAudit.structural_note"></p>
+                                <template x-if="Array.isArray(aiAudit.warnings) && aiAudit.warnings.length">
+                                    <ul class="space-y-0.5 pt-0.5">
+                                        <template x-for="warning in aiAudit.warnings" :key="warning">
+                                            <li class="text-(--sand) flex gap-1.5">
+                                                <span aria-hidden="true">•</span>
+                                                <span x-text="warning"></span>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </template>
+                            </div>
+                        </template>
+
+                        <p x-show="aiAuditError" style="display: none;" class="text-[10px] text-(--text-muted)"
+                            x-text="`Edge fallback: ${aiAuditError}`"></p>
+                    </div>
 
                 </div>
 
                 <div x-show="drawerTab === 'grid'" class="space-y-3">
 
-                <!-- Nearby Microgrid (500m Neighborhood Aggregation) -->
-                <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5">
-                            <span class="h-1.5 w-1.5 rounded-full"
-                                :class="nearbySummary.count > 0 ? 'bg-(--success) animate-pulse' : 'bg-(--text-muted)'"
-                                aria-hidden="true"></span>
-                            <span class="text-xs font-semibold text-(--text-primary)">Nearby Microgrid</span>
-                            <span
-                                class="px-1.5 py-0.5 rounded text-[9px] font-medium border border-(--border-subtle) bg-(--surface-glass) text-(--text-secondary)">
-                                500m
-                            </span>
+                    <!-- Nearby Microgrid (500m Neighborhood Aggregation) -->
+                    <div class="p-3 rounded-xl border border-(--border-subtle) bg-(--surface-secondary) space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="h-1.5 w-1.5 rounded-full"
+                                    :class="nearbySummary.count > 0 ? 'bg-(--success) animate-pulse' : 'bg-(--text-muted)'"
+                                    aria-hidden="true"></span>
+                                <span class="text-xs font-semibold text-(--text-primary)">Nearby Microgrid</span>
+                                <span
+                                    class="px-1.5 py-0.5 rounded text-[9px] font-medium border border-(--border-subtle) bg-(--surface-glass) text-(--text-secondary)">
+                                    500m
+                                </span>
+                            </div>
+
+                            <button type="button" @click="nearbyEnabled = !nearbyEnabled"
+                                :aria-pressed="nearbyEnabled"
+                                :class="nearbyEnabled ? 'border-(--accent-border) bg-(--accent-bg) text-(--accent-text)' :
+                                    'border-(--border-subtle) bg-(--surface-glass) text-(--text-secondary)'"
+                                class="px-2 py-0.5 rounded-md border text-[10px] font-medium cursor-pointer transition-colors"
+                                x-text="nearbyEnabled ? 'Layer On' : 'Layer Off'">
+                            </button>
                         </div>
 
-                        <button type="button" @click="nearbyEnabled = !nearbyEnabled" :aria-pressed="nearbyEnabled"
-                            :class="nearbyEnabled ? 'border-(--accent-border) bg-(--accent-bg) text-(--accent-text)' :
-                                'border-(--border-subtle) bg-(--surface-glass) text-(--text-secondary)'"
-                            class="px-2 py-0.5 rounded-md border text-[10px] font-medium cursor-pointer transition-colors"
-                            x-text="nearbyEnabled ? 'Layer On' : 'Layer Off'">
-                        </button>
+                        <!-- Aggregated 500m Community Metrics -->
+                        <div class="grid grid-cols-3 gap-1.5 text-center">
+                            <div class="p-2 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
+                                <span class="block text-[9px] text-(--text-secondary)">Neighbors</span>
+                                <strong class="text-xs font-bold text-(--text-primary)"
+                                    x-text="nearbySummary.count"></strong>
+                            </div>
+                            <div class="p-2 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
+                                <span class="block text-[9px] text-(--text-secondary)">Grid Pool</span>
+                                <strong class="text-xs font-bold text-(--accent-text)"
+                                    x-text="`${nearbySummary.communityKw.toFixed(1)} kWp`"></strong>
+                            </div>
+                            <div class="p-2 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
+                                <span class="block text-[9px] text-(--text-secondary)">Annual Pool</span>
+                                <strong class="text-xs font-bold text-(--success)"
+                                    x-text="`${nearbySummary.communityAnnualMwh.toFixed(1)} MWh`"></strong>
+                            </div>
+                        </div>
+
+                        <!-- Neighboring Installations List -->
+                        <template x-if="nearbyNeighbors.length > 0">
+                            <div class="space-y-1 max-h-28 overflow-y-auto pr-0.5">
+                                <template x-for="neighbor in nearbyNeighbors" :key="neighbor.id">
+                                    <button type="button" @click="focusNeighborSite(neighbor)"
+                                        class="w-full text-left flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-(--surface-glass) border border-transparent hover:border-(--accent-border) hover:bg-(--accent-bg) transition-colors cursor-pointer">
+                                        <div class="min-w-0">
+                                            <p class="text-[11px] font-medium text-(--text-primary) truncate"
+                                                x-text="neighbor.building_name"></p>
+                                            <span class="text-[9px] text-(--text-secondary)"
+                                                x-text="`${neighbor.panel_count} panels • ${neighbor.distance_m}m away`"></span>
+                                        </div>
+                                        <span class="shrink-0 text-[10px] font-semibold text-(--success)"
+                                            x-text="`${Number(neighbor.system_kw).toFixed(1)} kWp`"></span>
+                                    </button>
+                                </template>
+                            </div>
+                        </template>
+
+                        <p x-show="nearbyNeighbors.length === 0"
+                            class="text-[10px] text-(--text-muted) leading-relaxed">
+                            No other surveyed roofs detected within 500m of this building.
+                        </p>
                     </div>
-
-                    <!-- Aggregated 500m Community Metrics -->
-                    <div class="grid grid-cols-3 gap-1.5 text-center">
-                        <div class="p-2 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
-                            <span class="block text-[9px] text-(--text-secondary)">Neighbors</span>
-                            <strong class="text-xs font-bold text-(--text-primary)"
-                                x-text="nearbySummary.count"></strong>
-                        </div>
-                        <div class="p-2 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
-                            <span class="block text-[9px] text-(--text-secondary)">Grid Pool</span>
-                            <strong class="text-xs font-bold text-(--accent-text)"
-                                x-text="`${nearbySummary.communityKw.toFixed(1)} kWp`"></strong>
-                        </div>
-                        <div class="p-2 rounded-lg bg-(--surface-glass) border border-(--border-subtle)">
-                            <span class="block text-[9px] text-(--text-secondary)">Annual Pool</span>
-                            <strong class="text-xs font-bold text-(--success)"
-                                x-text="`${nearbySummary.communityAnnualMwh.toFixed(1)} MWh`"></strong>
-                        </div>
-                    </div>
-
-                    <!-- Neighboring Installations List -->
-                    <template x-if="nearbyNeighbors.length > 0">
-                        <div class="space-y-1 max-h-28 overflow-y-auto pr-0.5">
-                            <template x-for="neighbor in nearbyNeighbors" :key="neighbor.id">
-                                <button type="button" @click="focusNeighborSite(neighbor)"
-                                    class="w-full text-left flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-(--surface-glass) border border-transparent hover:border-(--accent-border) hover:bg-(--accent-bg) transition-colors cursor-pointer">
-                                    <div class="min-w-0">
-                                        <p class="text-[11px] font-medium text-(--text-primary) truncate"
-                                            x-text="neighbor.building_name"></p>
-                                        <span class="text-[9px] text-(--text-secondary)"
-                                            x-text="`${neighbor.panel_count} panels • ${neighbor.distance_m}m away`"></span>
-                                    </div>
-                                    <span class="shrink-0 text-[10px] font-semibold text-(--success)"
-                                        x-text="`${Number(neighbor.system_kw).toFixed(1)} kWp`"></span>
-                                </button>
-                            </template>
-                        </div>
-                    </template>
-
-                    <p x-show="nearbyNeighbors.length === 0" class="text-[10px] text-(--text-muted) leading-relaxed">
-                        No other surveyed roofs detected within 500m of this building.
-                    </p>
-                </div>
                 </div>
             </div>
 
@@ -1183,7 +1205,8 @@
                         <img :src="shareQr" alt="QR code for the live co-design session"
                             class="w-28 h-28 rounded-md block" />
                     </template>
-                    <div x-show="!shareQr" style="display: none;" class="w-28 h-28 rounded-md bg-(--surface-secondary)">
+                    <div x-show="!shareQr" style="display: none;"
+                        class="w-28 h-28 rounded-md bg-(--surface-secondary)">
                     </div>
                 </div>
 
@@ -1298,7 +1321,7 @@
                     <span class="h-1.5 w-1.5 rounded-full bg-(--success)" aria-hidden="true"></span>
                     Secured by Supabase Auth
                 </span>
-                <span class="font-medium text-(--text-secondary)">SolarVision</span>
+                <span class="font-medium text-(--text-secondary)">Elite Vision</span>
             </div>
         </div>
     </div>
@@ -1321,8 +1344,8 @@
                     class="text-(--text-secondary) hover:text-(--text-primary) cursor-pointer p-1">
                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14"
                         viewBox="5 5 14 14">
-                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                            stroke-width="1.5" d="m18 18l-6-6m0 0L6 6m6 6l6-6m-6 6l-6 6" />
+                        <path fill="none" stroke="currentColor" stroke-linecap="round"
+                            stroke-linejoin="round" stroke-width="1.5" d="m18 18l-6-6m0 0L6 6m6 6l6-6m-6 6l-6 6" />
                     </svg>
                 </button>
             </div>
@@ -1371,7 +1394,7 @@
     </div>
 
     <!-- Alert Toast Stack -->
-    <div x-data="alertCenter" @solarvision:alert.window="add($event.detail)"
+    <div x-data="alertCenter" @elite-vision:alert.window="add($event.detail)"
         class="fixed top-3 inset-x-0 z-50 flex flex-col items-center gap-2 px-3 pointer-events-none">
         <template x-for="alert in alerts" :key="alert.id">
             <div x-show="alert.visible" x-transition:enter="transition ease-out duration-250"
@@ -1406,8 +1429,9 @@
                 </svg>
 
                 <!-- Info / Confirm Icon -->
-                <svg x-show="alert.type === 'info' || alert.type === 'confirm'" class="text-(--accent-text) shrink-0"
-                    aria-hidden="true" width="18" height="18" viewBox="2 2 20 20">
+                <svg x-show="alert.type === 'info' || alert.type === 'confirm'"
+                    class="text-(--accent-text) shrink-0" aria-hidden="true" width="18" height="18"
+                    viewBox="2 2 20 20">
                     <g fill="currentColor">
                         <path fill-opacity="0.4"
                             d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12" />

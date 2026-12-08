@@ -1,4 +1,4 @@
-# Supabase project configuration for SolarVision.
+# Supabase project configuration for Elite Vision.
 #
 #   supabase link --project-ref <YOUR_PROJECT_REF>
 #   supabase functions deploy solar-audit
@@ -6,7 +6,7 @@
 # The audit function is public (verify_jwt = false) so the browser can call it
 # with the anon key; it only performs deterministic engineering math.
 
-project_id = "solarvision"
+project_id = "elite-vision"
 
 [functions.solar-audit]
 enabled = true
