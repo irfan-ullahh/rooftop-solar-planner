@@ -10,7 +10,6 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
-        // Feature tests render Blade views; CI does not build Vite assets.
         $this->withoutVite();
     }
 }
