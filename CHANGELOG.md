@@ -7,6 +7,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 
 ## [Unreleased]
 
+### Fixed
+
+- Feature tests now render Blade views without built Vite assets, so the PHP CI job
+  passes on a clean checkout.
+- Dependabot no longer proposes PHPUnit 13, which requires PHP 8.4 while this project
+  targets PHP 8.3.
+- CI uses the current major versions of `actions/checkout`, `actions/cache` and
+  `actions/setup-node`, removing the Node 20 deprecation warnings.
+
 ### Planned
 
 - Utility-bill OCR to prefill tariff and consumption.
